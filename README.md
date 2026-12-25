@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE-CODE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs%20License-CC%20BY%204.0-lightgrey.svg)](LICENSE-DOCS)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642337.svg)](https://doi.org/10.5281/zenodo.25642337)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org)
 
 Repositorio de código y datos que acompaña al libro **Herramientas para
@@ -114,7 +115,8 @@ Cita preliminar en formato BibTeX:
   title        = {Herramientas para redes eléctricas: código y datos
                   del libro},
   year         = {2026},
-  publisher    = {GitHub},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25642337},
   howpublished = {\url{https://github.com/valoreficaz/libro-herramientas-redes-electricas}},
   note         = {Versión 0.1.0}
 }

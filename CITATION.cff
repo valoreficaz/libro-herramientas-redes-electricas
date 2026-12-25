@@ -10,6 +10,10 @@ authors:
     family-names: Moreno Alfonso
     website: https://www.valoreficaz.com
     affiliation: Universidad de Sevilla
+identifiers:
+  - description: DOI de Zenodo para todas las versiones
+    type: doi
+    value: 10.5281/zenodo.25642337
 repository-code: 'https://github.com/valoreficaz/libro-herramientas-redes-electricas'
 url: 'https://github.com/valoreficaz/libro-herramientas-redes-electricas'
 abstract: >-
