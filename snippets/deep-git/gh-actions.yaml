@@ -1,0 +1,13 @@
+# Herramientas para redes eléctricas, código del libro: Workflow mínimo de GitHub Actions para correr pytest
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: environment.yml
+          activate-environment: stack-libro
+      - run: pytest tests/

@@ -1,0 +1,39 @@
+{
+  "title": "Herramientas para redes eléctricas: código y datos del libro",
+  "description": "Código y datos del libro Herramientas para redes eléctricas: simulación, optimización y aprendizaje por refuerzo seguro. Incluye dos redes de ejemplo, un alimentador radial de baja tensión de cinco nudos con alta penetración fotovoltaica y una batería comunitaria, y un alimentador de media tensión de cuatro nudos, resueltas con herramientas de simulación (pandapower, OpenDSS, MATPOWER), de optimización (YALMIP, Pyomo y CVXPY con solvers libres y comerciales) y de aprendizaje por refuerzo seguro (Gymnasium, Stable-Baselines3 y una capa de proyección convexa).",
+  "creators": [
+    {
+      "name": "Moreno Alfonso, Narciso",
+      "affiliation": "Universidad de Sevilla"
+    }
+  ],
+  "upload_type": "software",
+  "language": "spa",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "redes activas de distribución",
+    "integración de energías renovables",
+    "aprendizaje por refuerzo seguro",
+    "Safe Deep Reinforcement Learning",
+    "optimización convexa",
+    "DistFlow SOCP",
+    "sistema de almacenamiento en baterías",
+    "curtailment fotovoltaico",
+    "pandapower",
+    "Mosek",
+    "Gurobi",
+    "reproducibilidad científica"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "10.5281/zenodo.25641196",
+      "resource_type": "publication-book"
+    },
+    {
+      "relation": "isReferencedBy",
+      "identifier": "https://www.valoreficaz.com"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+# Historial de versiones
+
+Este documento sigue el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
+y el versionado [Semantic Versioning 2.0.0](https://semver.org/lang/es/).
+
+Cada release pública del repositorio se etiqueta con `git tag` y, una
+vez activada la integración con Zenodo, recibe un DOI persistente.
+Las versiones intermedias de trabajo viven en la rama `main` sin
+etiqueta.
+
+## Criterio de versionado
+
+El criterio para incrementar el número de versión es el siguiente.
+Incrementamos el número mayor cuando cambia la estructura de
+directorios o la API pública de algún módulo. Incrementamos el menor
+cuando se añaden ejemplos o se reorganizan secciones manteniendo
+compatibilidad. Incrementamos el parche cuando se corrigen errores
+puntuales sin afectar a la estructura ni a los resultados de los
+ejemplos.
+
+## [Sin publicar]
+
+Cambios sobre la rama `main` que aún no se han etiquetado como
+release pública.
+
+### Cambiado
+
+- La capa de seguridad sigue ahora el capítulo de aprendizaje por
+  refuerzo seguro: `safety/proyeccion.py` sustituye a
+  `safety/projection_mosek.py`, usa las tensiones de la hora que se va a
+  decidir con la acción de referencia, la matriz de sensibilidades
+  exacta de esa hora y las cotas de la batería según su estado de
+  carga, y relaja las restricciones con holguras cuando no hay acción
+  segura. Se resuelve con Clarabel.
+- Nuevo `safety/sensibilidades.py`, con la matriz por diferencias
+  finitas, por el jacobiano y en su forma aproximada; reproduce la tabla
+  del capítulo.
+- El entorno fija las condiciones de cada hora al empezarla y ofrece a
+  la capa la red de referencia, las cotas de la acción y la matriz D.
+- `evaluate.py` añade las horas no garantizadas y el error del modelo
+  lineal. `safe_ppo_projection.py` admite `--matriz aproximada`.
+- Documentación actualizada al título y a la estructura del libro;
+  ningún programa necesita ya licencias comerciales.
+
+## [0.1.0] - 2026-05-20
+
+Primera versión pública del repositorio, sincronizada con el primer
+borrador del libro. Cubre la cadena completa desde el flujo de
+potencia hasta el control con aprendizaje por refuerzo seguro sobre
+la red de prueba canónica de cinco nudos.
+
+### Añadido
+
+- Red de prueba canónica de cinco nudos en tres formatos
+  (`network_5bus.py`, `network_5bus.dss`, `network_5bus.m`) con
+  fuente única de verdad en el archivo Python.
+- Perfiles de carga y generación fotovoltaica de veinticuatro horas
+  (`profiles_24h.csv`) con factores normalizados.
+- Parte I, simulación: tres scripts de flujo de potencia
+  (pandapower, OpenDSS-Python, MATPOWER) sobre el mismo caso, más
+  script de comparativa que tabula y grafica las discrepancias.
+- Parte II, optimización: formulación canónica del OPF SOCP
+  DistFlow en `opf_model.py`, más siete scripts que resuelven el
+  mismo problema con seis combinaciones de capa de modelado y
+  solver (YALMIP+Gurobi, YALMIP+Mosek, YALMIP+SCIP, Pyomo+Gurobi,
+  Pyomo+Mosek, Pyomo+IPOPT, CVXPY+Mosek/ECOS).
+- Parte III, Safe Deep RL: entorno Gymnasium personalizado para la
+  red de cinco nudos con dinámica de veinticuatro horas y perfiles
+  estocásticos; capa de proyección de seguridad CVXPY+Mosek;
+  agentes PPO base y Safe PPO con proyección entrenables vía
+  Stable-Baselines3; script de evaluación comparativa.
+- Configuración de entorno conda (`environment.yml`) y pip
+  (`requirements.txt`) con versiones fijadas.
+- Script de verificación global del stack (`verify_install.py`)
+  que comprueba todas las librerías y las licencias de Gurobi y
+  Mosek.
+- Documentación de instalación (`install_guide.md`) paso a paso,
+  con cobertura específica para licencias académicas.
+- Doble licencia: MIT para el código (`LICENSE-CODE`) y CC BY 4.0
+  para la documentación (`LICENSE-DOCS`), con resumen en
+  `LICENSE.md`.
+- Metadatos de citación (`CITATION.cff`) y de Zenodo
+  (`.zenodo.json`).
+- Check-list de reproducibilidad por parte (`REPRODUCIBILITY.md`).
+- Guía de contribución (`CONTRIBUTING.md`).
+
+### Limitaciones conocidas
+
+- La capa de proyección utiliza una matriz de sensibilidad fija
+  calibrada offline. Es suficiente para el ejemplo de cinco nudos
+  pero requeriría recalibración en redes mayores.
+- La integración con Zenodo está preparada en el archivo
+  `.zenodo.json` pero el DOI se asigna en el momento de la primera
+  release etiquetada con `git tag` y subida pública.
+- El entrenamiento Safe PPO completo requiere alrededor de
+  cincuenta minutos en una máquina sin GPU. Para validación rápida
+  se admite el argumento `--steps 20000`.
+
+## Hoja de ruta
+
+Las siguientes mejoras están contempladas para versiones posteriores
+del repositorio, sin compromiso de plazo:
+
+- Ampliación a redes de prueba intermedias como CIGRE LV completa o
+  IEEE 33-bus para discutir cómo escala el método.
+- Implementación opcional de la capa de proyección con
+  `cvxpylayers` totalmente diferenciable, calibrando la
+  sensibilidad como parámetro aprendido.
+- Soporte para entrenamiento distribuido con varias semillas en
+  paralelo.
+- Notebooks Jupyter de exploración interactiva que complementen los
+  scripts de la Parte I.
+- Workflow de GitHub Actions opcional para verificar el stack libre
+  en cada push, manteniendo las pruebas con licencias comerciales
+  fuera del CI público.

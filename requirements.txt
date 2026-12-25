@@ -1,0 +1,38 @@
+# Paquetes del libro para pip, pasos 2 a 7 de la instalacion paso a paso.
+# Uso, con un entorno virtual de Python 3.12 activado:
+#   python -m pip install -r requirements.txt
+# Ipopt no se instala con pip. Con conda: conda install -c conda-forge ipopt
+# Gurobi y Mosek son opcionales y no se instalan aqui.
+
+# Paso 2. Calculo cientifico
+numpy
+scipy
+pandas
+matplotlib
+jupyterlab
+
+# Paso 3. Redes electricas
+pandapower
+OpenDSSDirect.py
+networkx
+
+# Paso 4. Modelado de optimizacion y solvers libres
+# cvxpy trae Clarabel, OSQP y SCS; highspy trae HiGHS
+pyomo
+cvxpy
+highspy
+
+# Paso 5. Aprendizaje por refuerzo, PyTorch para procesador
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+gymnasium
+stable-baselines3
+tensorboard
+
+# Paso 6. Capas de optimizacion diferenciables
+cvxpylayers
+
+# Paso 7. Utilidades
+tqdm
+pyyaml
+pytest

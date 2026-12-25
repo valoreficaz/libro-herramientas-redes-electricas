@@ -1,0 +1,43 @@
+# Entorno del libro, en una sola orden:
+#   conda env create -f environment.yml
+#   conda activate stack-libro
+#   python verify_install.py
+# Reproduce los pasos 1 a 7 de la instalacion paso a paso del capitulo
+# del entorno computacional. Esa lista es la referencia; este fichero la sigue.
+# Gurobi y Mosek son opcionales y no se instalan aqui.
+name: stack-libro
+channels:
+  - conda-forge
+dependencies:
+  # Paso 1. Python y el solver no lineal Ipopt, ya compilado
+  - python=3.12
+  - ipopt
+  - pip
+  - pip:
+      # Paso 2. Calculo cientifico
+      - numpy
+      - scipy
+      - pandas
+      - matplotlib
+      - jupyterlab
+      # Paso 3. Redes electricas
+      - pandapower
+      - OpenDSSDirect.py
+      - networkx
+      # Paso 4. Modelado de optimizacion y solvers libres
+      #   cvxpy trae Clarabel, OSQP y SCS; highspy trae HiGHS
+      - pyomo
+      - cvxpy
+      - highspy
+      # Paso 5. Aprendizaje por refuerzo, PyTorch para procesador
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch
+      - gymnasium
+      - stable-baselines3
+      - tensorboard
+      # Paso 6. Capas de optimizacion diferenciables
+      - cvxpylayers
+      # Paso 7. Utilidades
+      - tqdm
+      - pyyaml
+      - pytest

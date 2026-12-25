@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: >-
+  Herramientas para redes eléctricas: código y datos del libro
+message: >-
+  Si utilizas este material en investigación o docencia, por favor
+  cítalo usando los metadatos siguientes.
+type: software
+authors:
+  - given-names: Narciso
+    family-names: Moreno Alfonso
+    website: https://www.valoreficaz.com
+    affiliation: Universidad de Sevilla
+repository-code: 'https://github.com/valoreficaz/libro-herramientas-redes-electricas'
+url: 'https://github.com/valoreficaz/libro-herramientas-redes-electricas'
+abstract: >-
+  Código y datos del libro Herramientas para redes eléctricas:
+  simulación, optimización y aprendizaje por refuerzo seguro. Incluye
+  dos redes de ejemplo, un alimentador radial de baja tensión de cinco
+  nudos con alta penetración fotovoltaica y una batería comunitaria, y
+  un alimentador de media tensión de cuatro nudos, resueltas con
+  herramientas de simulación (pandapower, OpenDSS, MATPOWER), de
+  optimización (YALMIP, Pyomo y CVXPY con solvers libres y
+  comerciales) y de aprendizaje por refuerzo seguro (Gymnasium,
+  Stable-Baselines3 y una capa de proyección convexa).
+keywords:
+  - redes activas de distribución
+  - integración de energías renovables
+  - aprendizaje por refuerzo seguro
+  - optimización convexa
+  - DistFlow SOCP
+  - sistema de almacenamiento en baterías
+  - curtailment fotovoltaico
+  - pandapower
+  - CVXPY
+  - Stable-Baselines3
+  - reproducibilidad científica
+license: MIT
+license-url: 'https://opensource.org/licenses/MIT'
+version: 0.1.0
+date-released: '2026-05-20'
