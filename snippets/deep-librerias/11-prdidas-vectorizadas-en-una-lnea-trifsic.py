@@ -3,5 +3,6 @@ import numpy as np
 
 corrientes = np.loadtxt('intensidades.csv')  # vector de longitud T
 R = 0.05  # ohm por fase
-perdidas = 3.0 * R * corrientes ** 2
-energia_perdida = perdidas.sum() * dt_h       # kWh con dt en horas
+dt_h = 0.25  # paso de las medidas, en horas
+perdidas = 3.0 * R * corrientes ** 2                 # W, con la corriente en A
+energia_perdida = perdidas.sum() * dt_h / 1000.0     # kWh

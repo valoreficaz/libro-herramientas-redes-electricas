@@ -9,7 +9,7 @@ Uso:
     python parte1_simulacion/01_pandapower_powerflow.py
 
 Salida esperada:
-    Tensiones por nudo en pu, con sobretension en Bus4 y Bus5 bajo el
+    Tensiones por nudo en pu, con sobretension en Bus3 bajo el
     escenario nominal de mediodia (inyeccion fotovoltaica del 90% sin
     despacho del BESS).
 """
@@ -126,7 +126,6 @@ def main() -> int:
         print()
         print("AVISO: violaciones de tension detectadas")
         print(violations.to_string(index=False, float_format="%.4f"))
-        return 1
     return 0
 
 

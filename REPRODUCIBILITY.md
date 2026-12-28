@@ -33,7 +33,7 @@ Ningún programa las necesita para ejecutarse. Solo hacen falta para los
 ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 - [ ] Gurobi instalado y licencia académica activa. Verificación:
-      `python -c "import gurobipy; gp.Model().optimize()"` sin error.
+      `python -c "import gurobipy as gp; gp.Model().optimize()"` sin error.
 - [ ] Mosek instalado y archivo `mosek.lic` presente en la ruta
       esperada. Verificación: `python -c "import mosek; mosek.Env()"`
       sin error.
@@ -49,7 +49,7 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 ### Verificación global
 
 - [ ] El script `python verify_install.py` imprime el resumen final
-      `Stack del libro: N de N componentes OK`. Si alguna línea
+      `Entorno del libro: N de N componentes obligatorios OK`. Si alguna línea
       reporta `FALTA` o `ERROR`, no avances hasta resolverlo
       consultando `install_guide.md`.
 
@@ -59,7 +59,7 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 - [ ] `python parte1_simulacion/01_pandapower_powerflow.py` se
       ejecuta sin error y produce `figs/p1_pandapower_bus.csv`.
-- [ ] El script reporta sobretensión en al menos un nudo terminal
+- [ ] El script reporta sobretensión en el nudo 3, con 1,060 pu,
       bajo el escenario nominal. Mensaje esperado: "AVISO:
       violaciones de tensión detectadas".
 - [ ] `python parte1_simulacion/02_opendss_powerflow.py` se ejecuta
@@ -79,15 +79,25 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 ### Reproducción mínima en Python
 
-- [ ] `python parte2_optimizacion/04_pyomo_gurobi.py` resuelve el
-      OPF SOCP DistFlow con Gurobi. Termina con condición `optimal`
-      e imprime el valor objetivo.
-- [ ] El óptimo despacha el BESS absorbiendo en torno a 30 kW y
-      aplica curtailment marginal al PV grande del nudo 3. Las
-      tensiones quedan dentro del rango [0,95, 1,05] pu.
-- [ ] `python parte2_optimizacion/05_pyomo_mosek.py` produce el
-      mismo óptimo con discrepancia inferior a 1×10⁻⁶ en el valor
-      objetivo. Confirma que Gurobi y Mosek coinciden numéricamente.
+- [ ] `python parte2_optimizacion/09_cvxpy_clarabel.py` resuelve el
+      OPF cónico con Clarabel, sin licencias. Termina con condición
+      `optimal` e imprime el valor objetivo.
+- [ ] El óptimo despacha el BESS absorbiendo en torno a 13,6 kW y
+      no recorta fotovoltaica. La tensión del nudo 3 queda en el
+      límite de 1,05 pu y las demás, dentro del rango [0,95, 1,05] pu.
+- [ ] `python parte2_optimizacion/06_pyomo_ipopt.py` resuelve las
+      ecuaciones exactas en alterna y da la misma potencia de batería,
+      13,6 kW, y las mismas pérdidas, 3,1 kW.
+- [ ] `python parte2_optimizacion/10_pyomo_highs_lineal.py` resuelve la
+      versión lineal, sin pérdidas, con HiGHS.
+- [ ] `python parte2_optimizacion/11_bateria_un_dia.py` optimiza la
+      batería durante las 24 horas del día con HiGHS.
+
+### Variantes con licencia académica
+
+- [ ] `04_pyomo_gurobi.py`, `05_pyomo_mosek.py` y `07_cvxpy_mosek.py`
+      dan el mismo óptimo que Clarabel dentro de la tolerancia de cada
+      solver.
 
 ### Reproducción extendida con MATLAB
 
@@ -100,9 +110,18 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 ### Comparativa global
 
 - [ ] `python parte2_optimizacion/08_comparativa.py` tabula objetivo,
-      tiempo y condición de cinco solvers Python. La diferencia entre
-      el mejor y el peor tiempo es informativa pero no concluyente en
+      tiempo y condición de las combinaciones de Python. Las que usan un
+      solver no instalado aparecen como FAIL. La diferencia entre el
+      mejor y el peor tiempo es informativa pero no concluyente en
       este caso pequeño.
+
+## Recurso, diseño y análisis de resultados (parte IV del libro)
+
+- [ ] `python estudios/ej_muestreo.py`, `ej_cobertura.py`, `ej_pareto.py`
+      y `ej_agregacion.py`, los cuatro en la carpeta `estudios/`,
+      imprimen las cifras del capítulo y guardan su figura en `figs/`.
+- [ ] `python estudios/ej_muestreo_rep.py` repite el muestreo semanal
+      con 300 años sintéticos e imprime 0,65 y 0,16.
 
 ## Aprendizaje por refuerzo seguro (parte VI del libro)
 
@@ -131,19 +150,19 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
       Safe PPO. Del orden de una a dos horas el primero y dos o tres
       veces más el segundo, en CPU.
 - [ ] `python parte3_safedrl/evaluate.py --episodes 100` produce la
-      tabla comparativa. El agente Safe PPO presenta menos del cinco
+      tabla comparativa de los modelos que encuentre en `runs/`. Con
+      `--model-seeds 0 1 2` evalúa varias semillas de entrenamiento. El agente Safe PPO presenta menos del cinco
       por ciento de las violaciones acumuladas del PPO base.
 
 ## Reproducción de figuras del libro
 
-- [ ] Las figuras `figs/p1_comparativa.png` y `figs/p2_comparativa.csv`
-      del repositorio coinciden con las publicadas en el libro,
-      salvo elementos estilísticos como leyendas o tipografía que
-      pueden haberse ajustado en el manuscrito.
-- [ ] Las trayectorias de SoC, curtailment y tensiones de un
-      episodio de validación son cualitativamente las mostradas en
-      el libro, aunque los valores numéricos exactos dependen de la
-      semilla de entrenamiento.
+- [ ] Las figuras `figs/fig_exp_*.pdf` que escriben los programas de
+      `estudios/` coinciden con las del libro.
+- [ ] La gráfica `figs/p1_comparativa.png` y la tabla
+      `figs/p2_comparativa.csv` dan las tensiones y los óptimos que cita
+      el texto. No aparecen como figuras en el libro.
+- [ ] Los resultados del agente dependen de la semilla de entrenamiento.
+      Conviene comparar varias semillas antes de sacar conclusiones.
 
 ## Diagnóstico de problemas frecuentes
 

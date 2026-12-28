@@ -1,8 +1,9 @@
-"""Tabla comparativa de OPF con seis combinaciones de stack.
+"""Tabla comparativa del OPF con seis combinaciones de Python.
 
-Ejecuta los scripts Python 04, 05, 06 y 07 y agrega los resultados en
-una sola tabla. Los scripts MATLAB 01, 02 y 03 deben ejecutarse aparte y
-sus resultados se introducen manualmente si se quiere incluirlos.
+Resuelve los modelos de los scripts 04, 05, 06, 07, 09 y 10 y reune los
+resultados en una sola tabla. Funciona con los solvers libres, Ipopt,
+Clarabel y HiGHS; los comerciales que no esten instalados aparecen como
+FAIL. Las tres combinaciones de MATLAB, 01, 02 y 03, se ejecutan aparte.
 
 Uso:
     python parte2_optimizacion/08_comparativa.py
@@ -81,7 +82,7 @@ def main() -> int:
         rows.append({"Solver": "Mosek", "Interfaz": "Pyomo", "Tipo": "SOCP",
                      "Obj": None, "Tiempo_s": None, "Estado": f"FAIL: {e}"})
 
-    # 3) Pyomo + IPOPT (polar, no convexo)
+    # 3) Pyomo + Ipopt (polar, no convexo)
     try:
         m = IPOPT_MOD.build_polar_model(data)
         import pyomo.environ as pe
@@ -90,13 +91,13 @@ def main() -> int:
         results = solver.solve(m, tee=False)
         dt = time.perf_counter() - t0
         rows.append({
-            "Solver": "IPOPT", "Interfaz": "Pyomo", "Tipo": "NLP polar",
+            "Solver": "Ipopt", "Interfaz": "Pyomo", "Tipo": "NLP polar",
             "Obj": float(pe.value(m.obj)),
             "Tiempo_s": dt,
             "Estado": str(results.solver.termination_condition),
         })
     except Exception as e:  # noqa: BLE001
-        rows.append({"Solver": "IPOPT", "Interfaz": "Pyomo", "Tipo": "NLP polar",
+        rows.append({"Solver": "Ipopt", "Interfaz": "Pyomo", "Tipo": "NLP polar",
                      "Obj": None, "Tiempo_s": None, "Estado": f"FAIL: {e}"})
 
     # 4) CVXPY + Mosek
@@ -144,16 +145,15 @@ def main() -> int:
                      "Obj": None, "Tiempo_s": None, "Estado": f"FAIL: {e}"})
 
     df = pd.DataFrame(rows)
-    print("Comparativa OPF parte II")
-    print("=========================")
+    print("Comparativa del OPF")
+    print("===================")
     print(df.to_string(index=False, float_format="%.5f"))
     df.to_csv(ROOT / "figs" / "p2_comparativa.csv", index=False)
     print()
     print(f"Resultados guardados en {ROOT / 'figs' / 'p2_comparativa.csv'}")
     print()
     print("Nota: los scripts MATLAB 01, 02 y 03 deben ejecutarse en MATLAB.")
-    print("Sus resultados pueden anadirse manualmente a la tabla para una")
-    print("comparativa completa de las seis combinaciones del libro.")
+    print("Sus resultados pueden anadirse a mano a la tabla.")
     return 0
 
 

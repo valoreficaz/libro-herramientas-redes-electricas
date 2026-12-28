@@ -27,9 +27,9 @@ Todos los programas trabajan sobre las dos redes de ejemplo del libro:
 un alimentador radial de baja tensión de cinco nudos con alta
 penetración fotovoltaica y una batería comunitaria, y un alimentador de
 media tensión de cuatro nudos. Los datos de cada red están en un único
-fichero de Python, del que se generan las versiones para OpenDSS y
-MATPOWER, de modo que todas las herramientas leen siempre los mismos
-datos.
+fichero de Python. La red de baja tensión tiene además versiones para
+OpenDSS y MATPOWER, traducidas a mano, y `04_comparativa.py` comprueba
+que las tres herramientas dan las mismas tensiones.
 
 ## Cómo usar este repositorio
 
@@ -48,9 +48,10 @@ python verify_install.py
 python parte1_simulacion/01_pandapower_powerflow.py
 ```
 
-Todos los programas funcionan con solvers libres: HiGHS, Clarabel, Ipopt
-y SCIP. Gurobi y Mosek son opcionales y solo los necesitan los ejemplos
-que comparan solvers comerciales. La guía de instalación está en
+Los programas de Python funcionan con los solvers libres HiGHS, Clarabel
+e Ipopt, que instala el entorno. Gurobi y Mosek son opcionales y solo los
+necesitan los ejemplos que comparan solvers comerciales. SCIP lo usa un
+único ejemplo de MATLAB. La guía de instalación está en
 [`install_guide.md`](install_guide.md).
 
 ## Estructura y relación con el libro
@@ -65,6 +66,7 @@ que comparan solvers comerciales. La guía de instalación está en
 │   └── profiles_24h.csv         Perfiles horarios de FV y demanda
 ├── parte1_simulacion/           Flujo de cargas con tres herramientas
 ├── parte2_optimizacion/         OPF DistFlow cónico y problemas lineales
+├── estudios/                    Muestreo, cobertura, varios objetivos y figuras
 ├── parte3_safedrl/              Aprendizaje por refuerzo seguro
 │   ├── introduccion/            Ejemplos de iniciación
 │   ├── env/                     Entorno Gymnasium del alimentador
@@ -91,6 +93,7 @@ Las carpetas se corresponden con las partes del libro así:
 |---|---|---|
 | `parte1_simulacion` | II, Modelar y simular la red | pandapower, OpenDSS, MATPOWER |
 | `parte2_optimizacion` | III, Optimizar la operación y la planificación | YALMIP, Pyomo, CVXPY con HiGHS, Clarabel, Ipopt, SCIP, Gurobi y Mosek |
+| `estudios` | IV, Recurso, diseño y análisis de resultados | NumPy, SciPy, Matplotlib |
 | `parte3_safedrl` | VI, Aprendizaje por refuerzo seguro | Gymnasium, Stable-Baselines3, CVXPY, cvxpylayers |
 
 El problema que recorre las tres carpetas es el del alimentador de baja

@@ -1,9 +1,11 @@
-"""OPF con Pyomo + IPOPT en formulacion polar (no convexa).
+"""OPF con Pyomo + Ipopt en formulacion polar (no convexa).
 
-Variante de la parte II que resuelve el OPF en formulacion polar
-exacta (sin relajacion SOCP) con IPOPT. Sirve para contrastar la
-solucion convexa de Gurobi/Mosek con la solucion no convexa exacta;
-la diferencia entre ambas mide la holgura de la relajacion.
+Variante de la parte III del libro que resuelve el OPF en formulacion polar
+exacta (sin relajacion SOCP) con Ipopt. Cada rama tiene dos flujos, el
+que sale del nudo emisor y el que llega al receptor, y su diferencia
+son las perdidas. El objetivo es el mismo del modelo conico, de modo que
+las dos soluciones se comparan directamente: si coinciden, la relajacion
+es exacta.
 
 Uso:
     python parte2_optimizacion/06_pyomo_ipopt.py
@@ -24,7 +26,7 @@ from opf_model import build_opf_data, pretty_print_solution  # noqa: E402
 
 
 def build_polar_model(data) -> pe.ConcreteModel:
-    """Construye OPF polar exacto: V, theta, P_branch, Q_branch."""
+    """Construye OPF polar exacto: V, theta y flujos en los dos extremos."""
     m = pe.ConcreteModel(name="OPF_Polar")
 
     n_bus = data.n_bus
@@ -40,6 +42,8 @@ def build_polar_model(data) -> pe.ConcreteModel:
     m.theta = pe.Var(m.B, within=pe.Reals, initialize=0.0)
     m.P = pe.Var(m.L, within=pe.Reals, initialize=0.0)
     m.Q = pe.Var(m.L, within=pe.Reals, initialize=0.0)
+    m.Pr = pe.Var(m.L, within=pe.Reals, initialize=0.0)   # P que llega a j
+    m.Qr = pe.Var(m.L, within=pe.Reals, initialize=0.0)   # Q que llega a j
 
     pv_buses = list(data.p_pv_avail.keys())
     m.c = pe.Var(pv_buses, within=pe.NonNegativeReals,
@@ -68,29 +72,34 @@ def build_polar_model(data) -> pe.ConcreteModel:
     def q_inj(mo, i):
         return -data.q_load[i]
 
-    # Flujos por linea, formulacion pi-equivalente sin shunt:
-    # P_ij = V_i^2 g_ij - V_i V_j (g_ij cos(theta_i-theta_j) + b_ij sin(...))
-    # Aqui g_ij = r / (r^2 + x^2),  b_ij = -x / (r^2 + x^2)
-    def line_flow_p_rule(mo, k):
-        i, j = branches[k]
+    # Flujo que sale del nudo a hacia el nudo b por una rama serie sin shunt:
+    #   P_ab = V_a^2 g - V_a V_b (g cos(ta - tb) + b sin(ta - tb))
+    #   Q_ab = -V_a^2 b - V_a V_b (g sin(ta - tb) - b cos(ta - tb))
+    # con g = r / (r^2 + x^2) y b = -x / (r^2 + x^2)
+    def flujo(mo, k, a, c):
         r, x = data.r_pu[k], data.x_pu[k]
         g = r / (r ** 2 + x ** 2)
         b = -x / (r ** 2 + x ** 2)
-        return mo.P[k] == mo.V[i] ** 2 * g - mo.V[i] * mo.V[j] * (
-            g * pe.cos(mo.theta[i] - mo.theta[j]) + b * pe.sin(mo.theta[i] - mo.theta[j])
-        )
+        d = mo.theta[a] - mo.theta[c]
+        p = mo.V[a] ** 2 * g - mo.V[a] * mo.V[c] * (g * pe.cos(d) + b * pe.sin(d))
+        q = -mo.V[a] ** 2 * b - mo.V[a] * mo.V[c] * (g * pe.sin(d) - b * pe.cos(d))
+        return p, q
 
-    def line_flow_q_rule(mo, k):
-        i, j = branches[k]
-        r, x = data.r_pu[k], data.x_pu[k]
-        g = r / (r ** 2 + x ** 2)
-        b = -x / (r ** 2 + x ** 2)
-        return mo.Q[k] == -mo.V[i] ** 2 * b - mo.V[i] * mo.V[j] * (
-            g * pe.sin(mo.theta[i] - mo.theta[j]) - b * pe.cos(mo.theta[i] - mo.theta[j])
-        )
+    # Extremo emisor, i -> j. Extremo receptor: lo que llega a j es lo
+    # contrario de lo que sale de j hacia i.
+    m.line_P = pe.Constraint(m.L, rule=lambda mo, k:
+        mo.P[k] == flujo(mo, k, *branches[k])[0])
+    m.line_Q = pe.Constraint(m.L, rule=lambda mo, k:
+        mo.Q[k] == flujo(mo, k, *branches[k])[1])
+    m.line_Pr = pe.Constraint(m.L, rule=lambda mo, k:
+        mo.Pr[k] == -flujo(mo, k, *reversed(branches[k]))[0])
+    m.line_Qr = pe.Constraint(m.L, rule=lambda mo, k:
+        mo.Qr[k] == -flujo(mo, k, *reversed(branches[k]))[1])
 
-    m.line_P = pe.Constraint(m.L, rule=line_flow_p_rule)
-    m.line_Q = pe.Constraint(m.L, rule=line_flow_q_rule)
+    # Limite termico de cada rama, igual que en el modelo conico
+    m.imax = pe.Constraint(m.L, rule=lambda mo, k:
+        mo.P[k] ** 2 + mo.Q[k] ** 2
+        <= data.i_max_pu[k] ** 2 * mo.V[branches[k][0]] ** 2)
 
     # Balance nodal
     incident_out = {i: [] for i in range(n_bus)}
@@ -99,33 +108,32 @@ def build_polar_model(data) -> pe.ConcreteModel:
         incident_out[i].append(k)
         incident_in[j].append(k)
 
+    # Entra lo que llega por las ramas incidentes; sale lo que se envia aguas abajo
     def balance_p(mo, i):
         if i == data.slack_idx:
             return pe.Constraint.Skip
         out = sum(mo.P[k] for k in incident_out[i])
-        in_ = sum(mo.P[k] for k in incident_in[i])
-        # Aproximacion: usamos P_ji = -P_ij asumiendo perdidas en P_ij - P_ji
-        # Para mantener simplicidad, restamos out y sumamos in con signo
+        in_ = sum(mo.Pr[k] for k in incident_in[i])
         return in_ - out == -p_inj(mo, i)
 
     def balance_q(mo, i):
         if i == data.slack_idx:
             return pe.Constraint.Skip
         out = sum(mo.Q[k] for k in incident_out[i])
-        in_ = sum(mo.Q[k] for k in incident_in[i])
+        in_ = sum(mo.Qr[k] for k in incident_in[i])
         return in_ - out == -q_inj(mo, i)
 
     m.bal_P = pe.Constraint(m.B, rule=balance_p)
     m.bal_Q = pe.Constraint(m.B, rule=balance_q)
 
-    # Objetivo: misma estructura que el SOCP, pero con perdidas como flujo neto
+    # Objetivo: el mismo del SOCP. Las perdidas de cada rama son lo que sale
+    # menos lo que llega
     pv_buses = list(data.p_pv_avail.keys())
     obj_curt = sum(m.c[i] for i in pv_buses)
     obj_bess = sum(m.pch[b] + m.pdis[b] for b in bess_set)
-    # Perdidas en formulacion polar: aproximamos como P_loss_k = P_ij + P_ji simplificado
-    # Aqui penalizamos curtailment principalmente
+    obj_loss = sum(m.P[k] - m.Pr[k] for k in m.L)
     m.obj = pe.Objective(
-        expr=data.beta * obj_curt + data.gamma * obj_bess,
+        expr=data.alpha * obj_loss + data.beta * obj_curt + data.gamma * obj_bess,
         sense=pe.minimize,
     )
     return m
@@ -137,7 +145,7 @@ def main() -> int:
 
     solver = pe.SolverFactory("ipopt")
     if solver is None or not solver.available():
-        print("IPOPT no esta disponible. Instala con conda install -c conda-forge ipopt.")
+        print("Ipopt no esta disponible. Instala con conda install -c conda-forge ipopt.")
         return 1
 
     solver.options["max_iter"] = 200
@@ -149,7 +157,7 @@ def main() -> int:
         pe.TerminationCondition.locallyOptimal,
         pe.TerminationCondition.feasible,
     ):
-        print(f"IPOPT termino con condicion: {results.solver.termination_condition}")
+        print(f"Ipopt termino con condicion: {results.solver.termination_condition}")
         return 1
 
     v_sq = np.array([pe.value(m.V[i]) ** 2 for i in range(data.n_bus)])
@@ -160,14 +168,15 @@ def main() -> int:
         data.bess_buses[b]: pe.value(m.pch[b]) - pe.value(m.pdis[b])
         for b in range(len(data.bess_buses))
     }
-    # Estimacion de perdidas: diferencia entre P_inyectado y P_consumido
-    losses_pu = float(sum(p_branch ** 2 * data.r_pu) * 0.01)  # aproximacion gruesa
+    # Perdidas: lo que sale menos lo que llega, rama a rama
+    losses_pu = float(sum(pe.value(m.P[k]) - pe.value(m.Pr[k])
+                          for k in range(len(data.branches))))
 
     pretty_print_solution(data, v_sq, p_branch, q_branch,
                           curtail, bess_p_net, losses_pu,
-                          solver_name="IPOPT (polar) via Pyomo")
+                          solver_name="Ipopt (polar) via Pyomo")
     print(f"\nValor objetivo: {pe.value(m.obj):.6f} (pu)")
-    print("Nota: la formulacion polar es no convexa; IPOPT da optimo local.")
+    print("Nota: la formulacion polar es no convexa; Ipopt da un optimo local.")
     return 0
 
 

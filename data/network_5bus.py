@@ -1,7 +1,8 @@
 """Red de prueba de cinco nudos del libro.
 
-Esta definicion es la fuente de verdad de la red. Todos los scripts de
-parte1_simulacion, parte2_optimizacion y parte3_safedrl la importan. La
+Esta definicion es la fuente de verdad de la red. Los programas de Python de
+parte1_simulacion, parte2_optimizacion y parte3_safedrl la importan. Los
+programas de YALMIP llevan los datos escritos. La
 misma red esta traducida a mano a OpenDSS y MATPOWER en
 ``network_5bus.dss`` y ``network_5bus.m``: si se cambia un dato aqui hay
 que cambiarlo tambien alli, y ``parte1_simulacion/04_comparativa.py``
@@ -27,8 +28,8 @@ Topologia (esquema)::
                                                   |
                                               Bus 5 -- Carga residencial 20 kW
 
-Los parametros de linea corresponden a un conductor aereo trenzado de
-aluminio LA-56 tipico de redes rurales espaniolas. La impedancia se da
+Los parametros de linea corresponden a un conductor aereo desnudo de
+aluminio con alma de acero, LA-56, tipico de redes rurales espaniolas. La impedancia se da
 en valores complejos por kilometro y la longitud de cada tramo se ajusta
 para producir caidas de tension realistas.
 """
@@ -98,7 +99,7 @@ class Line:
     c_nf_per_km: float
     max_i_ka: float
 
-# Conductor LA-56 (54.6 mm^2 Al + 9 mm^2 Acero), aerea trenzada LV
+# Conductor LA-56, desnudo de aluminio (47 mm^2) con alma de acero (8 mm^2)
 LINES: List[Line] = [
     Line("L12", "Bus1", "Bus2", length_km=0.10, r_ohm_per_km=0.642, x_ohm_per_km=0.083, c_nf_per_km=0.0, max_i_ka=0.20),
     Line("L23", "Bus2", "Bus3", length_km=0.08, r_ohm_per_km=0.642, x_ohm_per_km=0.083, c_nf_per_km=0.0, max_i_ka=0.20),

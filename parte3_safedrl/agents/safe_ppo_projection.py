@@ -129,7 +129,8 @@ def main() -> int:
 
     out_root = ROOT / "parte3_safedrl" / "runs"
     out_root.mkdir(exist_ok=True)
-    save_path = args.out or (out_root / f"safe_ppo_s{args.seed}")
+    nombre = "safe_ppo" if args.matriz == "exacta" else "safe_ppo_aprox"
+    save_path = args.out or (out_root / f"{nombre}_s{args.seed}")
     log_dir = out_root / "logs"
     log_dir.mkdir(exist_ok=True)
 

@@ -8,6 +8,7 @@ libro-herramientas-redes-electricas/
 |   `-- profiles_24h.csv         Perfiles de demanda y FV de 24 h
 |-- parte1_simulacion/           Flujo de cargas con tres herramientas
 |-- parte2_optimizacion/         Flujo optimo con varias capas y solvers
+|-- estudios/                    Muestreo, cobertura y varios objetivos
 |-- parte3_safedrl/              Entorno Gymnasium y agentes PPO
 |-- environment.yml              Entorno conda completo
 |-- requirements.txt             Equivalente pip

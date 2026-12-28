@@ -9,6 +9,7 @@ __pycache__/
 figs/*.csv
 figs/*.png
 figs/*.pdf
+figs/*.svg
 !figs/.gitkeep
 
 # Modelos entrenados y logs
@@ -20,8 +21,17 @@ parte3_safedrl/logs/
 .idea/
 *.swp
 
-# Sistema
+# Archivos del sistema
 .DS_Store
 Thumbs.db
+*.tmp
+.vscode/*
+!.vscode/settings.json
 
 *backup*
+*~
+*.backup
+*.bak
+sync.ffs_db
+_to_delete/
+_historial/

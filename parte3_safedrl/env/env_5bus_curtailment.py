@@ -21,11 +21,17 @@ Espacio de observacion (16 dimensiones):
     - hora del dia normalizada en [0, 1]            (1)
     - tension en pu de cada uno de los 5 nudos LV   (5)
     - SOC del BESS en [0, 1]                        (1)
-    - potencia PV disponible en cada PV (kW)        (2)
-    - demanda en cada nudo con carga (kW)           (3)
+    - potencia PV disponible en cada PV, pu         (2)
+    - demanda en cada nudo con carga, pu            (3)
     - factor solar y de carga del periodo           (2)
-    - acumulado de violaciones desde inicio episodio (1)
-    - acumulado de curtailment desde inicio episodio (1)
+    - acumulado de violaciones desde inicio episodio, pu (1)
+    - acumulado de curtailment, en fraccion de la energia
+      fotovoltaica disponible en el dia de los perfiles (1)
+
+Todas las componentes quedan del orden de la unidad. Las potencias se
+dividen por la base de la red, 250 kVA. El entorno las normaliza porque
+Stable-Baselines3 no lo hace: con observaciones vectoriales solo aplana
+el vector, y normalizarlas exige el envoltorio VecNormalize.
 
 Espacio de accion (3 dimensiones, continuas):
     - p_bess in [-1, 1], reescalado a [-P_max, P_max]
@@ -95,10 +101,14 @@ class FiveBusCurtailmentEnv(gym.Env):
             high=np.array([+1.0, 1.0, 1.0], dtype=np.float32),
             dtype=np.float32,
         )
-        # Observacion con valores razonables; SB3 normaliza internamente
-        obs_low = np.array([0.0] + [0.85] * 5 + [0.0] + [0.0] * 2 + [0.0] * 3 + [0.0, 0.0] + [0.0, 0.0],
+        # Escalas de la observacion: todas las componentes del orden de la unidad
+        self.s_base_kw = nw.S_BASE_MVA * 1000.0
+        self.e_pv_dia_kwh = (sum(pv.p_kw_peak for pv in nw.PVS)
+                             * float(self.pv_profile_base[:horizon_steps].sum()))
+        obs_low = np.array([0.0] + [0.0] * 5 + [0.0] + [0.0] * 2 + [0.0] * 3 + [0.0, 0.0] + [0.0, 0.0],
                            dtype=np.float32)
-        obs_high = np.array([1.0] + [1.20] * 5 + [1.0] + [200.0] * 2 + [200.0] * 3 + [1.5, 1.5] + [10.0, 100.0],
+        obs_high = np.array([1.5] + [1.5] * 5 + [1.0] + [1.0] * 2 + [1.0] * 3 + [2.0, 2.0]
+                            + [float(horizon_steps), 2.0],
                             dtype=np.float32)
         self.observation_space = spaces.Box(low=obs_low, high=obs_high, dtype=np.float32)
 
@@ -111,6 +121,7 @@ class FiveBusCurtailmentEnv(gym.Env):
 
     # --------------------- API Gym ----------------------------------------
     def reset(self, *, seed: Optional[int] = None, options=None):
+        super().reset(seed=seed)
         if seed is not None:
             self.rng = np.random.default_rng(seed)
         self.t = 0
@@ -328,7 +339,9 @@ class FiveBusCurtailmentEnv(gym.Env):
             return v_pu, 0.0, 1.0
 
         v_pu = self.net.res_bus["vm_pu"].to_numpy()
-        p_loss_kw = float(self.net.res_line["pl_mw"].sum() * 1000.0)
+        # Perdidas de las lineas y del transformador, como en el flujo optimo
+        p_loss_kw = float((self.net.res_line["pl_mw"].sum()
+                           + self.net.res_trafo["pl_mw"].sum()) * 1000.0)
         # Magnitud de violacion sumando excesos en todos los nudos LV (no slack)
         lv_v = v_pu[1:]
         excess_high = np.maximum(0.0, lv_v - nw.V_MAX_PU)
@@ -345,8 +358,8 @@ class FiveBusCurtailmentEnv(gym.Env):
         pv_avail_arr = np.array([
             nw.PVS[1].p_kw_peak * pv_f,
             nw.PVS[0].p_kw_peak * pv_f,
-        ])
-        load_arr = np.array([ld.p_kw * load_f for ld in nw.LOADS])
+        ]) / self.s_base_kw
+        load_arr = np.array([ld.p_kw * load_f for ld in nw.LOADS]) / self.s_base_kw
         obs = np.concatenate([
             [self.t / max(1, self.horizon_steps - 1)],
             v_pu.astype(np.float32),
@@ -354,7 +367,8 @@ class FiveBusCurtailmentEnv(gym.Env):
             pv_avail_arr.astype(np.float32),
             load_arr.astype(np.float32),
             [pv_f, load_f],
-            [self.stats.voltage_violations, self.stats.curtailment_kWh],
+            [self.stats.voltage_violations,
+             self.stats.curtailment_kWh / self.e_pv_dia_kwh],
         ]).astype(np.float32)
         return obs
 

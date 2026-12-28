@@ -3,7 +3,7 @@
 Corresponde a la parte III del libro, Optimizar la operación y la planificación.
 
 Esta carpeta resuelve el mismo flujo de potencia óptimo sobre la red de
-cinco nudos con seis combinaciones de capa de modelado y solver. La red
+cinco nudos con varias capas de modelado y varios solvers. La red
 es la misma de `parte1_simulacion`, lo que permite contrastar la actuación
 automática del optimizador con la actuación manual del flujo de potencia.
 
@@ -13,31 +13,47 @@ Se utiliza la formulación DistFlow de Baran y Wu en su relajación cónica
 de segundo orden. La igualdad no convexa entre módulo de tensión y
 módulo de corriente se sustituye por una desigualdad cónica que admite
 solución eficiente. El objetivo combina tres términos: minimización de
-pérdidas activas, minimización del curtailment fotovoltaico y
+pérdidas activas, minimización del recorte fotovoltaico y
 minimización del ciclado del BESS. Los pesos relativos están en
 `opf_model.py` y se ajustan a la importancia que el lector quiera dar a
 cada componente.
 
 ## Combinaciones consideradas
 
-El libro estudia seis combinaciones representativas del espectro de
-combinaciones de capa de modelado y solver. En MATLAB con YALMIP como capa de modelado, se
-prueban Gurobi como QCP convexo, Mosek como SOCP nativo y SCIP como
-MISOCP no convexo. En Python se prueban Pyomo con Gurobi, Pyomo con
-Mosek, Pyomo con IPOPT como NLP polar exacto y CVXPY con Mosek. El
-contraste pedagógico que se persigue es triple. Primero, mostrar que la
-misma formulación matemática se escribe con sintaxis distinta en cada
-capa pero produce el mismo óptimo numérico. Segundo, comparar tiempos.
-Tercero, exponer al lector la decisión entre formulación SOCP convexa y
-formulación polar no convexa.
+| Programa | Capa | Solver | Formulación | Licencia |
+|---|---|---|---|---|
+| `01_yalmip_gurobi.m` | YALMIP | Gurobi | cónica convexa | académica |
+| `02_yalmip_mosek.m` | YALMIP | Mosek | cónica convexa | académica |
+| `03_yalmip_scip.m` | YALMIP | SCIP | no convexa, óptimo global | libre |
+| `04_pyomo_gurobi.py` | Pyomo | Gurobi | cónica convexa | académica |
+| `05_pyomo_mosek.py` | Pyomo | Mosek | cónica convexa | académica |
+| `06_pyomo_ipopt.py` | Pyomo | Ipopt | alterna exacta en polares | libre |
+| `07_cvxpy_mosek.py` | CVXPY | Mosek | cónica convexa | académica |
+| `09_cvxpy_clarabel.py` | CVXPY | Clarabel | cónica convexa | libre |
+| `10_pyomo_highs_lineal.py` | Pyomo | HiGHS | lineal, sin pérdidas | libre |
+| `11_bateria_un_dia.py` | Pyomo | HiGHS | lineal, 24 horas de batería | libre |
+
+`08_comparativa.py` reúne en una tabla las combinaciones de Python que
+resuelven una sola hora. Los tres programas de YALMIP necesitan además
+MATLAB.
+
+La comparación tiene tres objetivos: ver que la misma formulación se
+escribe con sintaxis distinta en cada capa y da el mismo óptimo, comparar
+los tiempos y entender la elección entre la formulación cónica convexa y
+la polar no convexa.
 
 ## Orden de ejecución
 
 ```bash
-# Python con licencias academicas
+# Python con solvers libres
+python parte2_optimizacion/10_pyomo_highs_lineal.py
+python parte2_optimizacion/09_cvxpy_clarabel.py
+python parte2_optimizacion/06_pyomo_ipopt.py
+python parte2_optimizacion/11_bateria_un_dia.py
+
+# Python con licencias academicas, opcional
 python parte2_optimizacion/04_pyomo_gurobi.py
 python parte2_optimizacion/05_pyomo_mosek.py
-python parte2_optimizacion/06_pyomo_ipopt.py
 python parte2_optimizacion/07_cvxpy_mosek.py
 
 # MATLAB (desde el prompt de MATLAB)
@@ -51,18 +67,16 @@ python parte2_optimizacion/08_comparativa.py
 
 ## Qué esperar
 
-El óptimo se alcanza inyectando aproximadamente cuarenta y cinco
-kilovatios desde el BESS en absorción (es decir, almacenando energía
-local) y aplicando curtailment marginal a los inversores fotovoltaicos
-del nudo 3. La sobretensión del caso base queda dentro de
-límites normativos sin necesidad de actuar manualmente.
+En el óptimo la batería del nudo 4 absorbe 13,6 kW y no se recorta
+fotovoltaica. La tensión del nudo 3, que en el caso base llega a
+1,060 pu, queda justo en el límite de 1,05 pu.
 
-Los seis solvers convergen a la misma solución numérica en milisegundos,
-con discrepancias del orden de 1e-6 en el valor objetivo entre Mosek y
-Gurobi. IPOPT, al resolver el problema polar exacto, produce una
-solución cualitativamente igual con tensiones que coinciden con la
-relajación SOCP, lo que indica que la relajación es exacta para esta
-red radial.
+Los programas cónicos convergen al mismo óptimo en milisegundos. Ipopt,
+que resuelve las ecuaciones exactas en polares, da la misma potencia de
+batería, las mismas pérdidas y las mismas tensiones que la relajación
+cónica, lo que indica que en este caso la relajación es exacta. El modelo
+lineal de `10_pyomo_highs_lineal.py` no representa las pérdidas y por eso
+su resultado se aparta algo de los demás.
 
 ## Notas didácticas
 
@@ -76,6 +90,6 @@ hace inadecuada para formulaciones polares.
 La elección del solver depende del tipo de problema. Para SOCP puro
 sobre redes radiales, Mosek suele ser el más rápido y robusto. Gurobi
 está cerca en rendimiento y aporta la ventaja de manejar también MILP y
-MIP cuadráticos en un único motor. IPOPT es la opción de referencia
+MIP cuadráticos en un único motor. Ipopt es la opción de referencia
 para NLP no convexos, con la salvedad de que solo garantiza óptimo
 local.

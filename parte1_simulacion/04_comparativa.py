@@ -1,6 +1,6 @@
 """Contraste de resultados de los tres flujos de potencia.
 
-Lee los CSV producidos por los scripts 01, 02 y 03 de la parte I y
+Lee los CSV producidos por los scripts 01, 02 y 03 de esta carpeta y
 construye una tabla unica que pone lado a lado las tensiones por nudo
 calculadas con pandapower, OpenDSS y MATPOWER. Permite cuantificar la
 diferencia que introduce cada modelo (trifasico balanceado de pandapower,
@@ -86,7 +86,7 @@ def main() -> int:
     ax.axhline(0.95, color="red", lw=0.8, ls=":")
     ax.set_xlabel("Nudo")
     ax.set_ylabel("Tension [pu]")
-    ax.set_title("Comparativa de flujo de potencia, parte I del libro")
+    ax.set_title("Comparativa del flujo de cargas")
     ax.grid(True, alpha=0.3)
     ax.legend()
     plt.tight_layout()

@@ -1,14 +1,20 @@
 """Evaluacion comparativa de PPO base frente a Safe PPO.
 
-Despliega cien episodios de la red de cinco nudos con cada agente y
-reporta metricas agregadas: recompensa media, curtailment medio,
+Despliega cien episodios de la red de cinco nudos con cada agente
+entrenado que encuentre en runs/ y reporta metricas agregadas: recompensa media, curtailment medio,
 violaciones de tension acumuladas, ciclado de BESS y, para Safe PPO,
 los pasos en que la capa proyecto la accion, las horas no garantizadas
 y el mayor error entre la tension predicha por la capa y la calculada
 con el flujo de cargas completo.
 
+El agente actua con la media de su politica, sin sortear la accion. Todos
+los agentes se evaluan sobre los mismos dias, que fija --seed. El agente
+entrenado con la matriz aproximada, safe_ppo_aprox, se evalua tambien con
+esa matriz en la capa.
+
 Uso:
     python parte3_safedrl/evaluate.py --episodes 100
+    python parte3_safedrl/evaluate.py --episodes 100 --model-seeds 0 1 2 3 4
 """
 
 from __future__ import annotations
@@ -16,6 +22,7 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -28,11 +35,19 @@ from parte3_safedrl.agents.safe_ppo_projection import SafetyProjectionWrapper  #
 
 RUNS = ROOT / "runs"
 
+# Nombre en la tabla, prefijo del fichero en runs/ y matriz de la capa
+AGENTES = (
+    ("PPO", "ppo_baseline", None),
+    ("SafePPO", "safe_ppo", "exacta"),
+    ("SafePPO_aprox", "safe_ppo_aprox", "aproximada"),
+)
+
 
 def evaluate(model_path: Path, n_episodes: int,
-             use_projection: bool = False, seed: int = 100):
+             matriz: Optional[str] = None, seed: int = 100):
+    """Evalua un agente; matriz es la de la capa de seguridad, o None sin capa."""
     base = FiveBusCurtailmentEnv(seed=seed, stochastic=True)
-    env = SafetyProjectionWrapper(base) if use_projection else base
+    env = SafetyProjectionWrapper(base, matriz=matriz) if matriz else base
     model = PPO.load(str(model_path))
 
     rows = []
@@ -48,7 +63,7 @@ def evaluate(model_path: Path, n_episodes: int,
         ep_err = 0.0
         done = False
         while not done:
-            action, _ = model.predict(obs, deterministic=False)
+            action, _ = model.predict(obs, deterministic=True)
             obs, r, term, trunc, info = env.step(action)
             ep_rew += r
             ep_curt += info["curtailment_kw"]
@@ -80,26 +95,22 @@ def evaluate(model_path: Path, n_episodes: int,
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--episodes", type=int, default=100)
-    parser.add_argument("--seed", type=int, default=100)
+    parser.add_argument("--seed", type=int, default=100,
+                        help="Semilla de los dias de evaluacion")
+    parser.add_argument("--model-seeds", type=int, nargs="+", default=[0],
+                        help="Semillas de entrenamiento de los modelos que se evaluan")
     args = parser.parse_args()
 
-    ppo_path = RUNS / "ppo_baseline_s0"
-    safe_path = RUNS / "safe_ppo_s0"
-
     results = {}
-    if (ppo_path.with_suffix(".zip")).exists():
-        print("Evaluando PPO base...")
-        df_ppo = evaluate(ppo_path, args.episodes, use_projection=False, seed=args.seed)
-        results["PPO"] = df_ppo
-    else:
-        print(f"No se encontro modelo PPO base en {ppo_path}.zip. Saltando.")
-
-    if (safe_path.with_suffix(".zip")).exists():
-        print("Evaluando Safe PPO con proyeccion...")
-        df_safe = evaluate(safe_path, args.episodes, use_projection=True, seed=args.seed)
-        results["SafePPO"] = df_safe
-    else:
-        print(f"No se encontro modelo Safe PPO en {safe_path}.zip. Saltando.")
+    for nombre, prefijo, matriz in AGENTES:
+        for s in args.model_seeds:
+            path = RUNS / f"{prefijo}_s{s}"
+            if not path.with_suffix(".zip").exists():
+                print(f"No se encontro el modelo {path}.zip. Saltando.")
+                continue
+            print(f"Evaluando {nombre}, semilla {s}...")
+            results[(nombre, s)] = evaluate(path, args.episodes, matriz=matriz,
+                                            seed=args.seed)
 
     if not results:
         print("No hay modelos entrenados. Ejecuta train.py primero.")
@@ -111,16 +122,17 @@ def main() -> int:
     metrics = ["reward", "curtailment_kWh", "violation_pu_sum",
                "losses_kWh", "bess_cycle_kWh", "projections",
                "no_garantizadas", "error_modelo_max_pu"]
-    header = f"{'agente':<12} " + " ".join(f"{m:>16s}" for m in metrics)
+    header = f"{'agente':<14} {'semilla':>7} " + " ".join(f"{m:>16s}" for m in metrics)
     print(header)
     print("-" * len(header))
-    for name, df in results.items():
-        line = f"{name:<12} " + " ".join(f"{df[m].mean():16.4f}" for m in metrics)
+    for (name, s), df in results.items():
+        line = f"{name:<14} {s:>7d} " + " ".join(f"{df[m].mean():16.4f}" for m in metrics)
         print(line)
     print()
 
     out_csv = RUNS / "eval_comparativa.csv"
-    pd.concat({k: v.assign(agent=k) for k, v in results.items()},
+    pd.concat({k: v.assign(agent=k[0], model_seed=k[1])
+               for k, v in results.items()},
               ignore_index=True).to_csv(out_csv, index=False)
     print(f"Detalle por episodio guardado en {out_csv}")
     return 0

@@ -26,8 +26,8 @@ fusiona y produce la tabla y el gráfico de comparativa.
 ## Qué esperar
 
 Bajo el escenario nominal de mediodía soleado de verano, los tres
-métodos coinciden en que las tensiones en los nudos terminales suben
-por encima del límite normativo del 1,05 pu. Las diferencias entre
+métodos coinciden en que la tensión del nudo 3, donde está la planta
+grande, sube hasta 1,060 pu, por encima del límite de 1,05 pu. Las diferencias entre
 herramientas son del orden de uno por mil en valores de tensión, lo
 que ilustra que las tres son adecuadas para análisis estáticos en una
 red radial sencilla. Las diferencias se amplían en redes más grandes
@@ -54,12 +54,13 @@ fortaleza aparece en la optimización, carpeta `parte2_optimizacion`.
 
 ## Adaptación al lector
 
-Para que el lector experimente directamente, conviene proponerle dos
-modificaciones sobre el escenario base. La primera es aumentar la
-generación fotovoltaica del nudo 3 hasta el 100% y observar el
-agravamiento de la sobretensión. La segunda es activar el BESS del
-nudo 4 absorbiendo treinta kilovatios y comprobar que la tensión se
-recupera al rango admisible. Ambos cambios se hacen editando
-``data/network_5bus.py`` y re-ejecutando los scripts. El ejercicio
-prepara el terreno para la optimización, donde la decisión sobre cuánto
-absorber se toma de manera automática.
+Dos cambios en `data/network_5bus.py` permiten experimentar con el
+escenario base. El primero es subir a 120 kW la producción de la planta
+del nudo 3, con `p_kw_now=120.0`: la sobretensión pasa de 1,060 a 1,068 pu.
+El segundo es cargar la batería del nudo 4 a 30 kW. Estos programas no la
+representan de forma explícita, así que basta con sumar 30 kW a la carga
+de ese nudo, que pasa de 25 a 55 kW: la tensión del nudo 3 baja a
+1,037 pu, dentro del rango admisible. La versión de pandapower lee los
+datos de ese fichero; en `network_5bus.dss` y `network_5bus.m` hay que
+repetir el cambio a mano. En la parte de optimización, la potencia que
+debe absorber la batería la calcula el programa.

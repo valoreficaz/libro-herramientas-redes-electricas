@@ -5,7 +5,7 @@ function mpc = network_5bus
 %   La red se trata como equivalente monofasico balanceado para que MATPOWER
 %   pueda resolverla. Esto introduce un error pequeno frente a OpenDSS y
 %   pandapower trifasicos en una red tan corta, pero permite el contraste
-%   pedagogico que persigue la parte I del libro.
+%   pedagogico que persigue la parte II del libro.
 
 %% MATPOWER Case Format : Version 2
 mpc.version = '2';

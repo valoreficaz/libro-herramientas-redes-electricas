@@ -1,10 +1,10 @@
-"""Modelo OPF SOCP de DistFlow comun a los scripts de la parte II.
+"""Modelo OPF SOCP de DistFlow comun a los scripts de la parte III del libro.
 
 Este modulo construye una formulacion de flujo de potencia optimo para
 la red radial de cinco nudos en su relajacion conica de Baran-Wu. La
 formulacion es convexa y puede resolverse con cualquier solver SOCP
 estandar (Mosek, Gurobi, Clarabel) y, en su version sin relajacion, con
-solvers NLP como IPOPT.
+solvers NLP como Ipopt.
 
 Variables principales:
     v[i]    = |V_i|^2          tension al cuadrado en el nudo i (pu^2)
@@ -173,7 +173,7 @@ def pretty_print_solution(d: OPFData,
                            solver_name: str = "") -> None:
     """Imprime una tabla de resultados con unidades fisicas."""
     s_base_kW = nw.S_BASE_MVA * 1000.0
-    print(f"\nResultado OPF SOCP DistFlow{' con ' + solver_name if solver_name else ''}")
+    print(f"\nResultado del OPF{' con ' + solver_name if solver_name else ''}")
     print("-" * 60)
     print("Tensiones por nudo:")
     for i, name in enumerate(d.bus_names):

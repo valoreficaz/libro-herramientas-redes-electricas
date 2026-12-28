@@ -23,7 +23,8 @@ El entorno `FiveBusCurtailmentEnv` cumple la API de Gymnasium. Cada paso
 es una hora y cada episodio, un día. Las condiciones de cada hora,
 demanda y producción disponible, se fijan al empezar la hora y forman
 parte de la observación, junto con las tensiones del paso anterior y el
-estado de carga de la batería. La acción tiene tres componentes: la
+estado de carga de la batería. El entorno entrega la observación ya
+normalizada, con las potencias en pu. La acción tiene tres componentes: la
 potencia de la batería en [-1, 1] y la fracción recortada de cada planta
 fotovoltaica en [0, 1].
 
@@ -50,7 +51,7 @@ parte3_safedrl/
 │   ├── ppo_baseline.py             PPO sin capa de seguridad
 │   └── safe_ppo_projection.py      PPO con la capa en un envoltorio
 ├── train.py                        Punto de entrada para entrenar
-├── evaluate.py                     Comparación de los dos agentes
+├── evaluate.py                     Comparación de los agentes entrenados
 └── runs/                           Modelos y registros (se crea al entrenar)
 ```
 
@@ -68,10 +69,13 @@ python parte3_safedrl/train.py --agent ppo --steps 200000
 python parte3_safedrl/train.py --agent safe_ppo --steps 200000
 
 # Variante con la matriz aproximada, para el ejercicio del capítulo
-python parte3_safedrl/agents/safe_ppo_projection.py --matriz aproximada --out parte3_safedrl/runs/safe_ppo_aprox
+python parte3_safedrl/agents/safe_ppo_projection.py --matriz aproximada
 
-# Evaluar y comparar
+# Evaluar y comparar los modelos que haya en runs/
 python parte3_safedrl/evaluate.py --episodes 100
+
+# Con varias semillas de entrenamiento, entrenadas antes con --seed 0, 1, ...
+python parte3_safedrl/evaluate.py --episodes 100 --model-seeds 0 1 2 3 4
 ```
 
 ## Qué esperar
