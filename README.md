@@ -1,5 +1,19 @@
 # Herramientas para redes eléctricas: código y datos del libro
 
+<table>
+  <tr>
+    <td width="190" align="center">
+      <a href="https://valoreficaz.com/stacking/"><img src=".github/cubierta.webp" width="160" alt="Cubierta del libro Herramientas para redes eléctricas"></a>
+    </td>
+    <td>
+      <h3><a href="https://valoreficaz.com/stacking/">Herramientas para redes eléctricas</a></h3>
+      <p><em>Simulación, optimización y aprendizaje por refuerzo seguro</em><br>Narciso Moreno Alfonso</p>
+      <p>Este repositorio contiene el código del libro. En su ficha están las ediciones, el índice y la tabla que lleva de cada código numerado a su archivo.</p>
+      <p><a href="https://valoreficaz.com/stacking/"><img src="https://img.shields.io/badge/Ficha%20del%20libro-valoreficaz.com%2Fstacking-7a0c0c?style=for-the-badge" alt="Ficha del libro en valoreficaz.com/stacking"></a></p>
+    </td>
+  </tr>
+</table>
+
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE-CODE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs%20License-CC%20BY%204.0-lightgrey.svg)](LICENSE-DOCS)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642337.svg)](https://doi.org/10.5281/zenodo.25642337)
@@ -102,12 +116,11 @@ completo está en [`LICENSE.md`](LICENSE.md).
 
 Si este repositorio te resulta útil en investigación o en docencia, te
 agradeceré que lo cites. La forma recomendada está en
-[`CITATION.cff`](CITATION.cff). GitHub mostrará el botón **Cite this
-repository** una vez el archivo esté presente. Cuando el repositorio
-disponga de DOI a través de Zenodo, el badge superior se actualizará
-automáticamente.
+[`CITATION.cff`](CITATION.cff), que GitHub muestra en el botón **Cite
+this repository**. El DOI de Zenodo que aparece arriba corresponde a
+todas las versiones.
 
-Cita preliminar en formato BibTeX:
+Cita en formato BibTeX:
 
 ```bibtex
 @misc{moreno2026herramientas_codigo,
@@ -118,9 +131,12 @@ Cita preliminar en formato BibTeX:
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25642337},
   howpublished = {\url{https://github.com/valoreficaz/libro-herramientas-redes-electricas}},
-  note         = {Versión 0.1.0}
+  note         = {Versión 0.1.1}
 }
 ```
+
+Si lo que utilizas es el texto del libro, cita el libro, que tiene su
+propio DOI: [10.5281/zenodo.25641196](https://doi.org/10.5281/zenodo.25641196).
 
 ## Licencias de los solvers
 

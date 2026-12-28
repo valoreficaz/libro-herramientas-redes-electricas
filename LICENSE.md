@@ -73,3 +73,4 @@ indicará explícitamente en este archivo.
 | Datos sintéticos `.csv` generados | MIT | `LICENSE-CODE` |
 | Documentación `.md`, READMEs, guías | CC BY 4.0 | `LICENSE-DOCS` |
 | Figuras del repositorio (si las hay) | CC BY 4.0 | `LICENSE-DOCS` |
+| Cubierta del libro, `.github/cubierta.webp` | Todos los derechos reservados | No aplica |

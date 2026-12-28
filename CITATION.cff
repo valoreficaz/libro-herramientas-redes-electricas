@@ -10,12 +10,13 @@ authors:
     family-names: Moreno Alfonso
     website: https://www.valoreficaz.com
     affiliation: Universidad de Sevilla
+doi: 10.5281/zenodo.25642337
 identifiers:
   - description: DOI de Zenodo para todas las versiones
     type: doi
     value: 10.5281/zenodo.25642337
 repository-code: 'https://github.com/valoreficaz/libro-herramientas-redes-electricas'
-url: 'https://github.com/valoreficaz/libro-herramientas-redes-electricas'
+url: 'https://valoreficaz.com/stacking/'
 abstract: >-
   Código y datos del libro Herramientas para redes eléctricas:
   simulación, optimización y aprendizaje por refuerzo seguro. Incluye
@@ -40,5 +41,16 @@ keywords:
   - reproducibilidad científica
 license: MIT
 license-url: 'https://opensource.org/licenses/MIT'
-version: 0.1.0
-date-released: '2026-05-20'
+version: 0.1.1
+date-released: '2026-12-25'
+references:
+  - type: book
+    title: >-
+      Herramientas para redes eléctricas: simulación, optimización y
+      aprendizaje por refuerzo seguro
+    authors:
+      - given-names: Narciso
+        family-names: Moreno Alfonso
+    doi: 10.5281/zenodo.25641196
+    url: 'https://valoreficaz.com/stacking/'
+    notes: Libro al que acompaña este código.
