@@ -1,6 +1,6 @@
 # Herramientas para redes eléctricas, código del libro: Actualizar, recrear y borrar el entorno
 # Aplicar los cambios de environment.yml al entorno existente;
-# --prune retira lo que ya no figura en el fichero
+# --prune retira lo que ya no figura en el archivo
 conda env update -n stack-libro -f environment.yml --prune
 
 # Recrear desde cero cuando el entorno se ha roto

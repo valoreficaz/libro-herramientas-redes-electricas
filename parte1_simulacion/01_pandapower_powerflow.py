@@ -6,7 +6,7 @@ resultados (tensiones, flujos por linea, perdidas) en consola y en
 ``../figs/p1_pandapower.csv``.
 
 Uso:
-    python parte1_simulacion/01_pandapower_powerflow.py
+    python3 parte1_simulacion/01_pandapower_powerflow.py
 
 Salida esperada:
     Tensiones por nudo en pu, con sobretension en Bus3 bajo el

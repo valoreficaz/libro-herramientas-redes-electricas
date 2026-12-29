@@ -3,7 +3,8 @@
 Despliega cien episodios de la red de cinco nudos con cada agente
 entrenado que encuentre en runs/ y reporta metricas agregadas: recompensa media, curtailment medio,
 violaciones de tension acumuladas, ciclado de BESS y, para Safe PPO,
-los pasos en que la capa proyecto la accion, las horas no garantizadas
+las horas en que la capa corrigio la accion, separadas segun la causa
+(cotas de la bateria o banda de tension), las horas no garantizadas
 y el mayor error entre la tension predicha por la capa y la calculada
 con el flujo de cargas completo.
 
@@ -13,8 +14,8 @@ entrenado con la matriz aproximada, safe_ppo_aprox, se evalua tambien con
 esa matriz en la capa.
 
 Uso:
-    python parte3_safedrl/evaluate.py --episodes 100
-    python parte3_safedrl/evaluate.py --episodes 100 --model-seeds 0 1 2 3 4
+    python3 parte3_safedrl/evaluate.py --episodes 100
+    python3 parte3_safedrl/evaluate.py --episodes 100 --model-seeds 0 1 2 3 4
 """
 
 from __future__ import annotations
@@ -35,7 +36,7 @@ from parte3_safedrl.agents.safe_ppo_projection import SafetyProjectionWrapper  #
 
 RUNS = ROOT / "runs"
 
-# Nombre en la tabla, prefijo del fichero en runs/ y matriz de la capa
+# Nombre en la tabla, prefijo del archivo en runs/ y matriz de la capa
 AGENTES = (
     ("PPO", "ppo_baseline", None),
     ("SafePPO", "safe_ppo", "exacta"),
@@ -58,7 +59,8 @@ def evaluate(model_path: Path, n_episodes: int,
         ep_viol = 0.0
         ep_loss = 0.0
         ep_bess = 0.0
-        ep_proj = 0
+        ep_cotas = 0
+        ep_tension = 0
         ep_nogar = 0
         ep_err = 0.0
         done = False
@@ -72,7 +74,8 @@ def evaluate(model_path: Path, n_episodes: int,
             ep_bess += abs(info["p_bess_kw"])
             capa = info.get("projection")
             if capa is not None:
-                ep_proj += int(capa["proyectada"])
+                ep_cotas += int(capa["por_cotas"])
+                ep_tension += int(capa["por_tension"])
                 ep_nogar += int(not capa["garantizada"])
                 ep_err = max(ep_err, capa["error_modelo_pu"])
             done = term or trunc
@@ -83,7 +86,8 @@ def evaluate(model_path: Path, n_episodes: int,
             "violation_pu_sum": ep_viol,
             "losses_kWh": ep_loss,
             "bess_cycle_kWh": ep_bess,
-            "projections": ep_proj,
+            "horas_cotas": ep_cotas,
+            "horas_tension": ep_tension,
             "no_garantizadas": ep_nogar,
             "error_modelo_max_pu": ep_err,
         })
@@ -120,7 +124,7 @@ def main() -> int:
     print("Resumen comparativo (medias sobre {} episodios)".format(args.episodes))
     print("=" * 70)
     metrics = ["reward", "curtailment_kWh", "violation_pu_sum",
-               "losses_kWh", "bess_cycle_kWh", "projections",
+               "losses_kWh", "bess_cycle_kWh", "horas_cotas", "horas_tension",
                "no_garantizadas", "error_modelo_max_pu"]
     header = f"{'agente':<14} {'semilla':>7} " + " ".join(f"{m:>16s}" for m in metrics)
     print(header)

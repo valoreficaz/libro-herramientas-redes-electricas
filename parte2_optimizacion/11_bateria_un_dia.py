@@ -10,7 +10,7 @@ La tercera da el recorte minimo real, 68,3 kWh, que coincide con la cuenta
 a mano del libro.
 
 Uso (desde la raíz del repositorio):
-    python parte2_optimizacion/11_bateria_un_dia.py
+    python3 parte2_optimizacion/11_bateria_un_dia.py
 """
 import sys
 from pathlib import Path

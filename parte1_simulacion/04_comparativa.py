@@ -8,7 +8,7 @@ trifasico desbalanceado por defecto de OpenDSS, monofasico equivalente
 de MATPOWER) sobre la misma topologia.
 
 Uso:
-    python parte1_simulacion/04_comparativa.py
+    python3 parte1_simulacion/04_comparativa.py
 
 Salida:
     Tabla en consola con columnas (Bus, V_pp, V_dss, V_mp, Delta_max) y

@@ -23,7 +23,7 @@ en presencia del filtro, de modo que las violaciones de tension son
 mucho mas raras durante el entrenamiento.
 
 Uso:
-    python parte3_safedrl/agents/safe_ppo_projection.py --steps 100000
+    python3 parte3_safedrl/agents/safe_ppo_projection.py --steps 100000
 """
 
 from __future__ import annotations

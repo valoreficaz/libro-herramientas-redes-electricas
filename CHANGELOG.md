@@ -23,6 +23,54 @@ ejemplos.
 Cambios sobre la rama `main` que aún no se han etiquetado como
 release pública.
 
+## [0.2.0] - 2026-12-29
+
+### Cambiado
+
+- Todas las órdenes de la documentación y de los programas se escriben
+  con `python3` y `python3 -m pip`.
+- `evaluate.py` separa las horas corregidas por las cotas de la acción
+  de las corregidas por la banda de tensión, en las columnas
+  `horas_cotas` y `horas_tension`, que sustituyen a `projections`.
+- La lista de reproducibilidad sigue el orden actual de las partes del
+  libro.
+- `parte3_safedrl/README.md` explica cada columna de la evaluación y da
+  los resultados con cinco semillas de entrenamiento.
+- `snippets/optim-entorno/install-comerciales.sh` activa el entorno
+  antes de instalar Gurobi y Mosek.
+- El entorno devuelve la observación normalizada, con potencias en por
+  unidad de la potencia del transformador, y el recorte acumulado como
+  fracción de la energía fotovoltaica del día. Los modelos entrenados
+  antes de este cambio no sirven.
+- `evaluate.py` usa la política determinista, evalúa también la variante
+  de matriz aproximada y admite varias semillas con `--model-seeds`.
+- `08_comparativa.py` incluye los solvers libres.
+
+### Añadido
+
+- Carpeta `estudios/` con los programas de la parte IV del libro:
+  muestreo de semanas, cobertura de márgenes, frente de Pareto y
+  agregación de subíndices.
+- `snippets/optim-entorno/vector-trabajos.sh`, vector de trabajos para
+  un supercomputador con Slurm.
+
+### Corregido
+
+- `06_pyomo_ipopt.py` calcula los flujos en los dos extremos de cada
+  línea e incluye las pérdidas en el objetivo y el límite térmico. Da el
+  mismo óptimo que la relajación cónica.
+- `01_pandapower_powerflow.py` ya no termina con código de error cuando
+  avisa de una sobretensión.
+
+### Eliminado
+
+- `snippets/deep-librerias/grb-pip.sh` y `mosek-pip.sh`, que repetían
+  `snippets/optim-entorno/install-comerciales.sh`.
+- `snippets/deep-librerias/06-comprobacin-global-del-entorno.sh` y
+  `snippets/deep-python/verif-python-base.py`, que el libro ya no usa.
+
+## [0.1.1] - 2026-12-25
+
 ### Cambiado
 
 - La capa de seguridad sigue ahora el capítulo de aprendizaje por
@@ -41,27 +89,6 @@ release pública.
   lineal. `safe_ppo_projection.py` admite `--matriz aproximada`.
 - Documentación actualizada al título y a la estructura del libro;
   ningún programa necesita ya licencias comerciales.
-- El entorno devuelve la observación normalizada, con potencias en por
-  unidad de la potencia del transformador, y el recorte acumulado como
-  fracción de la energía fotovoltaica del día. Los modelos entrenados
-  antes de este cambio no sirven.
-- `evaluate.py` usa la política determinista, evalúa también la variante
-  de matriz aproximada y admite varias semillas con `--model-seeds`.
-- `08_comparativa.py` incluye los solvers libres.
-
-### Añadido
-
-- Carpeta `estudios/` con los programas de la parte IV del libro:
-  muestreo de semanas, cobertura de márgenes, frente de Pareto y
-  agregación de subíndices.
-
-### Corregido
-
-- `06_pyomo_ipopt.py` calcula los flujos en los dos extremos de cada
-  línea e incluye las pérdidas en el objetivo y el límite térmico. Da el
-  mismo óptimo que la relajación cónica.
-- `01_pandapower_powerflow.py` ya no termina con código de error cuando
-  avisa de una sobretensión.
 
 ## [0.1.0] - 2026-05-20
 

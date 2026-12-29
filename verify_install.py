@@ -6,7 +6,7 @@ tabla con el estado de cada componente. Gurobi y Mosek son opcionales:
 si no estan instalados aparecen como OPCIONAL y la comprobacion no falla.
 
 Uso, desde la raiz del repositorio y con el entorno activado:
-    python verify_install.py
+    python3 verify_install.py
 """
 
 from __future__ import annotations

@@ -5,7 +5,7 @@ Modelo sintético: cielo despejado todo el año en Sevilla, generador de 3 kWp, 
 con punta vespertina. Es un modelo simplificado que muestra la forma del frente.
 
 Uso, desde la raíz del repositorio:
-    python estudios/ej_pareto.py
+    python3 estudios/ej_pareto.py
 
 Imprime las cifras del ejemplo y guarda fig_exp_pareto en figs/.
 """

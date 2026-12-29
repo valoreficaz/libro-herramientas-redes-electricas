@@ -1,6 +1,8 @@
 # Herramientas para redes eléctricas, código del libro: Instalación opcional de los solvers comerciales
-# Gurobi, con la licencia academica activada con grbgetkey
-python -m pip install gurobipy
+conda activate stack-libro
 
-# Mosek, con el fichero de licencia en ~/mosek/mosek.lic
-python -m pip install Mosek
+# Gurobi, con la licencia academica activada con grbgetkey
+python3 -m pip install gurobipy
+
+# Mosek, con el archivo de licencia en ~/mosek/mosek.lic
+python3 -m pip install Mosek

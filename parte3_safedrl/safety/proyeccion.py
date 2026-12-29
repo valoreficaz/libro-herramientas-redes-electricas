@@ -87,6 +87,10 @@ class CapaProyeccion:
         info = {
             "garantizada": garantizada,
             "proyectada": bool(np.linalg.norm(u - u_prop) > 1e-6),
+            # Causa de la correccion: las cotas de la accion (bateria llena,
+            # vacia o a su potencia maxima) o la banda de tension
+            "por_cotas": bool(np.linalg.norm(self.u_prop.value - u_prop) > 1e-3),
+            "por_tension": bool(np.linalg.norm(u - self.u_prop.value) > 1e-3),
             "distancia": float(np.linalg.norm(u - u_prop)),
             "v_predicha": V_pred,
         }

@@ -8,7 +8,7 @@ las dos soluciones se comparan directamente: si coinciden, la relajacion
 es exacta.
 
 Uso:
-    python parte2_optimizacion/06_pyomo_ipopt.py
+    python3 parte2_optimizacion/06_pyomo_ipopt.py
 """
 
 from __future__ import annotations

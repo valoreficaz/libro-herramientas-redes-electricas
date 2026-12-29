@@ -1,6 +1,6 @@
 # Paquetes del libro para pip, pasos 2 a 7 de la instalacion paso a paso.
 # Uso, con un entorno virtual de Python 3.12 activado:
-#   python -m pip install -r requirements.txt
+#   python3 -m pip install -r requirements.txt
 # Ipopt no se instala con pip. Con conda: conda install -c conda-forge ipopt
 # Gurobi y Mosek son opcionales y no se instalan aqui.
 

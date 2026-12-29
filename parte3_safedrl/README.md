@@ -59,23 +59,23 @@ parte3_safedrl/
 
 ```bash
 # Tabla de sensibilidades del libro y comprobación del jacobiano
-python parte3_safedrl/safety/sensibilidades.py
+python3 parte3_safedrl/safety/sensibilidades.py
 
 # La capa aplicada a las 13 h y a las 20 h del caso de estudio
-python parte3_safedrl/safety/proyeccion.py
+python3 parte3_safedrl/safety/proyeccion.py
 
 # Entrenar los dos agentes
-python parte3_safedrl/train.py --agent ppo --steps 200000
-python parte3_safedrl/train.py --agent safe_ppo --steps 200000
+python3 parte3_safedrl/train.py --agent ppo --steps 200000
+python3 parte3_safedrl/train.py --agent safe_ppo --steps 200000
 
 # Variante con la matriz aproximada, para el ejercicio del capítulo
-python parte3_safedrl/agents/safe_ppo_projection.py --matriz aproximada
+python3 parte3_safedrl/agents/safe_ppo_projection.py --matriz aproximada
 
 # Evaluar y comparar los modelos que haya en runs/
-python parte3_safedrl/evaluate.py --episodes 100
+python3 parte3_safedrl/evaluate.py --episodes 100
 
 # Con varias semillas de entrenamiento, entrenadas antes con --seed 0, 1, ...
-python parte3_safedrl/evaluate.py --episodes 100 --model-seeds 0 1 2 3 4
+python3 parte3_safedrl/evaluate.py --episodes 100 --model-seeds 0 1 2 3 4
 ```
 
 ## Qué esperar
@@ -83,10 +83,26 @@ python parte3_safedrl/evaluate.py --episodes 100 --model-seeds 0 1 2 3 4
 El PPO sin capa aprende una política razonable, pero conserva
 violaciones de tensión a mediodía y en la punta de la tarde. El PPO con
 capa las reduce a lo que permite el error del modelo lineal, que en este
-alimentador es de milésimas de pu. La evaluación tabula, además de la
-recompensa, el recorte y las violaciones, cuántas veces actuó la capa,
-cuántas horas no pudo garantizar la banda y el mayor error entre la
-tensión predicha y la calculada.
+alimentador es de milésimas de pu.
+
+La evaluación escribe una fila por día y por modelo, con estas columnas:
+
+| Columna | Significado |
+|---|---|
+| `reward` | recompensa del día |
+| `curtailment_kWh` | energía fotovoltaica recortada |
+| `violation_pu_sum` | suma de lo que las tensiones se salen de la banda, en pu |
+| `losses_kWh` | pérdidas en las líneas y el transformador |
+| `bess_cycle_kWh` | energía cargada y descargada por la batería |
+| `horas_cotas` | horas en que la capa corrigió una acción que el equipo no puede hacer, como cargar una batería llena |
+| `horas_tension` | horas en que la capa corrigió la acción para respetar la banda de tensión |
+| `no_garantizadas` | horas en que ninguna acción llevaba todas las tensiones predichas a la banda |
+| `error_modelo_max_pu` | mayor diferencia entre la tensión predicha por la capa y la calculada |
+
+Con cinco semillas de entrenamiento y cien días, el PPO sin capa da una
+recompensa media de -11,6 e incumple la banda todos los días. El PPO con
+capa da -7,8 y solo se sale, por unas diezmilésimas, en el 7 % de los
+días.
 
 ## Tiempos
 

@@ -6,7 +6,7 @@ optimizacion del libro. Usa exactamente el mismo modelo que
 punto interior que CVXPY instala consigo. No necesita ninguna licencia.
 
 Uso:
-    python parte2_optimizacion/09_cvxpy_clarabel.py
+    python3 parte2_optimizacion/09_cvxpy_clarabel.py
 """
 
 from __future__ import annotations

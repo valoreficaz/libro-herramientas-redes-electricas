@@ -5,7 +5,7 @@ flujo de potencia trifasico en modo snap y reporta las tensiones por
 nudo y los flujos por linea.
 
 Uso:
-    python parte1_simulacion/02_opendss_powerflow.py
+    python3 parte1_simulacion/02_opendss_powerflow.py
 
 Salida esperada:
     Tensiones medias por nudo en pu compatibles con las obtenidas en

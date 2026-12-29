@@ -2,7 +2,7 @@
 «Sensibilidad, robustez y decisión con varios criterios».
 
 Uso, desde la raíz del repositorio:
-    python estudios/ej_agregacion.py
+    python3 estudios/ej_agregacion.py
 
 Imprime las cifras del ejemplo y guarda fig_exp_agregacion en figs/.
 """

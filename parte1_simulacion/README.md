@@ -13,11 +13,11 @@ y uso de cada herramienta sobre un caso pequeño.
 
 ```bash
 # Desde la raíz del repositorio
-python parte1_simulacion/01_pandapower_powerflow.py
-python parte1_simulacion/02_opendss_powerflow.py
+python3 parte1_simulacion/01_pandapower_powerflow.py
+python3 parte1_simulacion/02_opendss_powerflow.py
 # En MATLAB, prompt:
 % run('parte1_simulacion/03_matpower_powerflow.m')
-python parte1_simulacion/04_comparativa.py
+python3 parte1_simulacion/04_comparativa.py
 ```
 
 Los tres primeros generan archivos CSV en `../figs/`. El cuarto los
@@ -61,6 +61,6 @@ El segundo es cargar la batería del nudo 4 a 30 kW. Estos programas no la
 representan de forma explícita, así que basta con sumar 30 kW a la carga
 de ese nudo, que pasa de 25 a 55 kW: la tensión del nudo 3 baja a
 1,037 pu, dentro del rango admisible. La versión de pandapower lee los
-datos de ese fichero; en `network_5bus.dss` y `network_5bus.m` hay que
+datos de ese archivo; en `network_5bus.dss` y `network_5bus.m` hay que
 repetir el cambio a mano. En la parte de optimización, la potencia que
 debe absorber la batería la calcula el programa.

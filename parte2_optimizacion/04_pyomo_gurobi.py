@@ -5,7 +5,7 @@ resuelve con Gurobi a traves de Pyomo. Requiere que ``gurobipy`` este
 instalado y que la licencia academica este activa.
 
 Uso:
-    python parte2_optimizacion/04_pyomo_gurobi.py
+    python3 parte2_optimizacion/04_pyomo_gurobi.py
 """
 
 from __future__ import annotations

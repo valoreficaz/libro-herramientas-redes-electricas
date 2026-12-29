@@ -6,9 +6,9 @@ conda env export --from-history > environment.yml
 # para el mismo sistema operativo
 conda env export > environment.lock.yml
 
-# Fichero de bloqueo para varias plataformas con conda-lock
+# Archivo de bloqueo para varias plataformas con conda-lock
 conda-lock -f environment.yml -p linux-64 -p win-64 -p osx-arm64
 conda-lock install -n stack-libro conda-lock.yml
 
 # Paquetes de pip con su versión exacta
-python -m pip freeze > requirements.lock.txt
+python3 -m pip freeze > requirements.lock.txt

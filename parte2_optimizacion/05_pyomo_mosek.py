@@ -7,7 +7,7 @@ el libro para subproblemas SOCP por su velocidad y soporte teorico
 amplio.
 
 Uso:
-    python parte2_optimizacion/05_pyomo_mosek.py
+    python3 parte2_optimizacion/05_pyomo_mosek.py
 """
 
 from __future__ import annotations

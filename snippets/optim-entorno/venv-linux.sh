@@ -8,9 +8,9 @@ python3 -m venv .venv
 source .venv/bin/activate        # en Windows: .venv\Scripts\activate
 
 # Instalar y comprobar
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-which python                     # debe terminar en .venv/bin/python
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
+which python3                    # debe terminar en .venv/bin/python3
 
 # Salir; para borrarlo basta eliminar la carpeta .venv
 deactivate

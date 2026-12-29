@@ -6,7 +6,7 @@ de F0 a F1. Se estima la tasa de recorte (cociente de sumas) y su incremento. Ca
 «Diseño de casos de simulación».
 
 Uso, desde la raíz del repositorio:
-    python estudios/ej_muestreo.py
+    python3 estudios/ej_muestreo.py
 
 Imprime las cifras del ejemplo y guarda fig_exp_muestreo en figs/.
 """

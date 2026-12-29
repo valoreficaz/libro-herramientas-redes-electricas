@@ -12,7 +12,7 @@ HiGHS lo resuelve sin licencia. Como el modelo no ve las perdidas, se
 compara con el ejemplo 2 por tensiones y decisiones, no por el objetivo.
 
 Uso:
-    python parte2_optimizacion/10_pyomo_highs_lineal.py
+    python3 parte2_optimizacion/10_pyomo_highs_lineal.py
 """
 
 from __future__ import annotations

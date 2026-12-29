@@ -1,9 +1,9 @@
 # Entorno del libro, en una sola orden:
 #   conda env create -f environment.yml
 #   conda activate stack-libro
-#   python verify_install.py
+#   python3 verify_install.py
 # Reproduce los pasos 1 a 7 de la instalacion paso a paso del capitulo
-# del entorno computacional. Esa lista es la referencia; este fichero la sigue.
+# del entorno computacional. Esa lista es la referencia; este archivo la sigue.
 # Gurobi y Mosek son opcionales y no se instalan aqui.
 name: stack-libro
 channels:

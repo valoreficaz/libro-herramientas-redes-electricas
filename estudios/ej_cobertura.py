@@ -2,7 +2,7 @@
 «Márgenes medidos y comparación entre métodos».
 
 Uso, desde la raíz del repositorio:
-    python estudios/ej_cobertura.py
+    python3 estudios/ej_cobertura.py
 
 Imprime las cifras del ejemplo y guarda fig_exp_cobertura en figs/.
 """

@@ -24,7 +24,7 @@ Ejecutado como programa, reproduce la tabla del capitulo que compara la
 matriz exacta a las 13 h y a las 20 h con la aproximada, y comprueba
 que las diferencias finitas y el jacobiano dan lo mismo:
 
-    python parte3_safedrl/safety/sensibilidades.py
+    python3 parte3_safedrl/safety/sensibilidades.py
 """
 
 from __future__ import annotations

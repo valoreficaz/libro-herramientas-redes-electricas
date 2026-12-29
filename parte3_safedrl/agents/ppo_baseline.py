@@ -5,7 +5,7 @@ ninguna garantia de seguridad. Sirve de baseline contra el cual el
 agente Safe PPO se compara en evaluate.py.
 
 Uso:
-    python parte3_safedrl/agents/ppo_baseline.py --steps 100000
+    python3 parte3_safedrl/agents/ppo_baseline.py --steps 100000
 """
 
 from __future__ import annotations

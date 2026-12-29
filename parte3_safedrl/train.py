@@ -1,8 +1,8 @@
 """Punto de entrada unificado para entrenar PPO base o Safe PPO.
 
 Uso:
-    python parte3_safedrl/train.py --agent ppo --steps 200000
-    python parte3_safedrl/train.py --agent safe_ppo --steps 200000
+    python3 parte3_safedrl/train.py --agent ppo --steps 200000
+    python3 parte3_safedrl/train.py --agent safe_ppo --steps 200000
 """
 
 from __future__ import annotations

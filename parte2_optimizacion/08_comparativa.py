@@ -6,7 +6,7 @@ Clarabel y HiGHS; los comerciales que no esten instalados aparecen como
 FAIL. Las tres combinaciones de MATLAB, 01, 02 y 03, se ejecutan aparte.
 
 Uso:
-    python parte2_optimizacion/08_comparativa.py
+    python3 parte2_optimizacion/08_comparativa.py
 """
 
 from __future__ import annotations

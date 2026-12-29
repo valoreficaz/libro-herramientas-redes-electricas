@@ -46,15 +46,15 @@ la polar no convexa.
 
 ```bash
 # Python con solvers libres
-python parte2_optimizacion/10_pyomo_highs_lineal.py
-python parte2_optimizacion/09_cvxpy_clarabel.py
-python parte2_optimizacion/06_pyomo_ipopt.py
-python parte2_optimizacion/11_bateria_un_dia.py
+python3 parte2_optimizacion/10_pyomo_highs_lineal.py
+python3 parte2_optimizacion/09_cvxpy_clarabel.py
+python3 parte2_optimizacion/06_pyomo_ipopt.py
+python3 parte2_optimizacion/11_bateria_un_dia.py
 
 # Python con licencias academicas, opcional
-python parte2_optimizacion/04_pyomo_gurobi.py
-python parte2_optimizacion/05_pyomo_mosek.py
-python parte2_optimizacion/07_cvxpy_mosek.py
+python3 parte2_optimizacion/04_pyomo_gurobi.py
+python3 parte2_optimizacion/05_pyomo_mosek.py
+python3 parte2_optimizacion/07_cvxpy_mosek.py
 
 # MATLAB (desde el prompt de MATLAB)
 % run('parte2_optimizacion/01_yalmip_gurobi.m')
@@ -62,7 +62,7 @@ python parte2_optimizacion/07_cvxpy_mosek.py
 % run('parte2_optimizacion/03_yalmip_scip.m')
 
 # Comparativa unificada
-python parte2_optimizacion/08_comparativa.py
+python3 parte2_optimizacion/08_comparativa.py
 ```
 
 ## Qué esperar

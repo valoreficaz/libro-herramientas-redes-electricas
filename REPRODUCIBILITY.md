@@ -25,7 +25,7 @@ refuerzo.
       `environment.yml`. El comando `conda activate stack-libro` deja
       el prompt con el prefijo `(stack-libro)`.
 - [ ] Python responde con versión 3.12.x. Verificación:
-      `python --version`.
+      `python3 --version`.
 
 ### Licencias académicas, opcionales
 
@@ -33,9 +33,9 @@ Ningún programa las necesita para ejecutarse. Solo hacen falta para los
 ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 - [ ] Gurobi instalado y licencia académica activa. Verificación:
-      `python -c "import gurobipy as gp; gp.Model().optimize()"` sin error.
+      `python3 -c "import gurobipy as gp; gp.Model().optimize()"` sin error.
 - [ ] Mosek instalado y archivo `mosek.lic` presente en la ruta
-      esperada. Verificación: `python -c "import mosek; mosek.Env()"`
+      esperada. Verificación: `python3 -c "import mosek; mosek.Env()"`
       sin error.
 - [ ] MATLAB R2023a o posterior accesible si vas a ejecutar la
       optimización en su variante MATLAB. No imprescindible para la
@@ -48,7 +48,7 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 ### Verificación global
 
-- [ ] El script `python verify_install.py` imprime el resumen final
+- [ ] El script `python3 verify_install.py` imprime el resumen final
       `Entorno del libro: N de N componentes obligatorios OK`. Si alguna línea
       reporta `FALTA` o `ERROR`, no avances hasta resolverlo
       consultando `install_guide.md`.
@@ -57,12 +57,12 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 ### Reproducción mínima
 
-- [ ] `python parte1_simulacion/01_pandapower_powerflow.py` se
+- [ ] `python3 parte1_simulacion/01_pandapower_powerflow.py` se
       ejecuta sin error y produce `figs/p1_pandapower_bus.csv`.
 - [ ] El script reporta sobretensión en el nudo 3, con 1,060 pu,
       bajo el escenario nominal. Mensaje esperado: "AVISO:
       violaciones de tensión detectadas".
-- [ ] `python parte1_simulacion/02_opendss_powerflow.py` se ejecuta
+- [ ] `python3 parte1_simulacion/02_opendss_powerflow.py` se ejecuta
       sin error y produce `figs/p1_opendss_bus.csv`.
 - [ ] Las tensiones medias trifásicas de OpenDSS coinciden con las
       de pandapower con discrepancia inferior a 5×10⁻³ pu.
@@ -71,7 +71,7 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 - [ ] Desde MATLAB, `run('parte1_simulacion/03_matpower_powerflow.m')`
       produce `figs/p1_matpower_bus.csv`.
-- [ ] `python parte1_simulacion/04_comparativa.py` consolida los
+- [ ] `python3 parte1_simulacion/04_comparativa.py` consolida los
       tres CSV y genera `figs/p1_comparativa.png` con las tres
       curvas superpuestas y los límites normativos.
 
@@ -79,18 +79,18 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 ### Reproducción mínima en Python
 
-- [ ] `python parte2_optimizacion/09_cvxpy_clarabel.py` resuelve el
+- [ ] `python3 parte2_optimizacion/09_cvxpy_clarabel.py` resuelve el
       OPF cónico con Clarabel, sin licencias. Termina con condición
       `optimal` e imprime el valor objetivo.
 - [ ] El óptimo despacha el BESS absorbiendo en torno a 13,6 kW y
       no recorta fotovoltaica. La tensión del nudo 3 queda en el
       límite de 1,05 pu y las demás, dentro del rango [0,95, 1,05] pu.
-- [ ] `python parte2_optimizacion/06_pyomo_ipopt.py` resuelve las
+- [ ] `python3 parte2_optimizacion/06_pyomo_ipopt.py` resuelve las
       ecuaciones exactas en alterna y da la misma potencia de batería,
       13,6 kW, y las mismas pérdidas, 3,1 kW.
-- [ ] `python parte2_optimizacion/10_pyomo_highs_lineal.py` resuelve la
+- [ ] `python3 parte2_optimizacion/10_pyomo_highs_lineal.py` resuelve la
       versión lineal, sin pérdidas, con HiGHS.
-- [ ] `python parte2_optimizacion/11_bateria_un_dia.py` optimiza la
+- [ ] `python3 parte2_optimizacion/11_bateria_un_dia.py` optimiza la
       batería durante las 24 horas del día con HiGHS.
 
 ### Variantes con licencia académica
@@ -109,39 +109,39 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 
 ### Comparativa global
 
-- [ ] `python parte2_optimizacion/08_comparativa.py` tabula objetivo,
+- [ ] `python3 parte2_optimizacion/08_comparativa.py` tabula objetivo,
       tiempo y condición de las combinaciones de Python. Las que usan un
       solver no instalado aparecen como FAIL. La diferencia entre el
       mejor y el peor tiempo es informativa pero no concluyente en
       este caso pequeño.
 
-## Recurso, diseño y análisis de resultados (parte IV del libro)
+## Diseño de casos y análisis de resultados (parte IV del libro)
 
-- [ ] `python estudios/ej_muestreo.py`, `ej_cobertura.py`, `ej_pareto.py`
+- [ ] `python3 estudios/ej_muestreo.py`, `ej_cobertura.py`, `ej_pareto.py`
       y `ej_agregacion.py`, los cuatro en la carpeta `estudios/`,
       imprimen las cifras del capítulo y guardan su figura en `figs/`.
-- [ ] `python estudios/ej_muestreo_rep.py` repite el muestreo semanal
+- [ ] `python3 estudios/ej_muestreo_rep.py` repite el muestreo semanal
       con 300 años sintéticos e imprime 0,65 y 0,16.
 
 ## Aprendizaje por refuerzo seguro (parte VI del libro)
 
 ### Reproducción mínima
 
-- [ ] `python parte3_safedrl/env/env_5bus_curtailment.py` ejecuta la
+- [ ] `python3 parte3_safedrl/env/env_5bus_curtailment.py` ejecuta la
       prueba de humo: un episodio de veinticuatro pasos con acción
       aleatoria. Imprime la recompensa total acumulada.
-- [ ] `python parte3_safedrl/safety/sensibilidades.py` imprime la
+- [ ] `python3 parte3_safedrl/safety/sensibilidades.py` imprime la
       tabla de sensibilidades del capítulo y una diferencia entre
       diferencias finitas y jacobiano inferior a 1e-4.
-- [ ] `python parte3_safedrl/safety/proyeccion.py` aplica la capa a
+- [ ] `python3 parte3_safedrl/safety/proyeccion.py` aplica la capa a
       las 13 h y a las 20 h del caso de estudio. A las 13 h la tensión
       del nudo 3 baja de 1,080 a 1,049 pu y a las 20 h la del nudo 5
       sube de 0,942 a 0,950 pu.
-- [ ] `python parte3_safedrl/train.py --agent ppo --steps 20000` se
-      ejecuta hasta completar 20\,000 pasos sin error. El modelo se
+- [ ] `python3 parte3_safedrl/train.py --agent ppo --steps 20000` se
+      ejecuta hasta completar 20 000 pasos sin error. El modelo se
       guarda en `parte3_safedrl/runs/ppo_baseline_s0.zip`.
-- [ ] `python parte3_safedrl/train.py --agent safe_ppo --steps 20000`
-      se ejecuta hasta completar 20\,000 pasos sin error. El modelo
+- [ ] `python3 parte3_safedrl/train.py --agent safe_ppo --steps 20000`
+      se ejecuta hasta completar 20 000 pasos sin error. El modelo
       se guarda en `parte3_safedrl/runs/safe_ppo_s0.zip`.
 
 ### Reproducción completa
@@ -149,7 +149,7 @@ ejemplos que comparan Gurobi y Mosek con los solvers libres.
 - [ ] Entrenamientos largos con `--steps 200000` para PPO base y
       Safe PPO. Del orden de una a dos horas el primero y dos o tres
       veces más el segundo, en CPU.
-- [ ] `python parte3_safedrl/evaluate.py --episodes 100` produce la
+- [ ] `python3 parte3_safedrl/evaluate.py --episodes 100` produce la
       tabla comparativa de los modelos que encuentre en `runs/`. Con
       `--model-seeds 0 1 2` evalúa varias semillas de entrenamiento. El agente Safe PPO presenta menos del cinco
       por ciento de las violaciones acumuladas del PPO base.
@@ -190,7 +190,7 @@ La consulta de versiones etiquetadas se hace con:
 
 ```bash
 git tag --list
-git checkout v0.1.0   # o la versión del libro que se quiera reproducir
+git checkout v0.2.0   # o la versión del libro que se quiera reproducir
 ```
 
 El listado de versiones y sus contenidos vive en

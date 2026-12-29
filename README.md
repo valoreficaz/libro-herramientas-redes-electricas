@@ -8,7 +8,7 @@
     <td>
       <h3><a href="https://valoreficaz.com/stacking/">Herramientas para redes eléctricas</a></h3>
       <p><em>Simulación, optimización y aprendizaje por refuerzo seguro</em><br>Narciso Moreno Alfonso</p>
-      <p>Este repositorio contiene el código del libro. En su ficha están las ediciones, el índice y la tabla que lleva de cada código numerado a su archivo.</p>
+      <p>Este repositorio contiene el código del libro. En su ficha están las ediciones y el índice. Cada caja de código del libro da la ruta de su archivo dentro del repositorio.</p>
       <p><a href="https://valoreficaz.com/stacking/"><img src="https://img.shields.io/badge/Ficha%20del%20libro-valoreficaz.com%2Fstacking-7a0c0c?style=for-the-badge" alt="Ficha del libro en valoreficaz.com/stacking"></a></p>
     </td>
   </tr>
@@ -27,7 +27,7 @@ Todos los programas trabajan sobre las dos redes de ejemplo del libro:
 un alimentador radial de baja tensión de cinco nudos con alta
 penetración fotovoltaica y una batería comunitaria, y un alimentador de
 media tensión de cuatro nudos. Los datos de cada red están en un único
-fichero de Python. La red de baja tensión tiene además versiones para
+archivo de Python. La red de baja tensión tiene además versiones para
 OpenDSS y MATPOWER, traducidas a mano, y `04_comparativa.py` comprueba
 que las tres herramientas dan las mismas tensiones.
 
@@ -44,9 +44,12 @@ git clone https://github.com/valoreficaz/libro-herramientas-redes-electricas.git
 cd libro-herramientas-redes-electricas
 conda env create -f environment.yml
 conda activate stack-libro
-python verify_install.py
-python parte1_simulacion/01_pandapower_powerflow.py
+python3 verify_install.py
+python3 parte1_simulacion/01_pandapower_powerflow.py
 ```
+
+En Windows, con el entorno activado, se escribe `python` en lugar de
+`python3`.
 
 Los programas de Python funcionan con los solvers libres HiGHS, Clarabel
 e Ipopt, que instala el entorno. Gurobi y Mosek son opcionales y solo los
@@ -73,7 +76,7 @@ necesitan los ejemplos que comparan solvers comerciales. SCIP lo usa un
 │   ├── safety/                  Sensibilidades y capa de proyección
 │   └── agents/                  PPO y PPO con capa de seguridad
 ├── snippets/                    Códigos numerados del libro, uno por archivo,
-│                                en una carpeta por capítulo
+│                                agrupados en carpetas por tema
 ├── figs/                        Salidas gráficas de los programas
 ├── environment.yml              Entorno conda completo
 ├── requirements.txt             Equivalente pip
@@ -93,7 +96,7 @@ Las carpetas se corresponden con las partes del libro así:
 |---|---|---|
 | `parte1_simulacion` | II, Modelar y simular la red | pandapower, OpenDSS, MATPOWER |
 | `parte2_optimizacion` | III, Optimizar la operación y la planificación | YALMIP, Pyomo, CVXPY con HiGHS, Clarabel, Ipopt, SCIP, Gurobi y Mosek |
-| `estudios` | IV, Recurso, diseño y análisis de resultados | NumPy, SciPy, Matplotlib |
+| `estudios` | IV, Diseño de casos y análisis de resultados | NumPy, SciPy, Matplotlib |
 | `parte3_safedrl` | VI, Aprendizaje por refuerzo seguro | Gymnasium, Stable-Baselines3, CVXPY, cvxpylayers |
 
 El problema que recorre las tres carpetas es el del alimentador de baja
@@ -134,7 +137,7 @@ Cita en formato BibTeX:
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25642337},
   howpublished = {\url{https://github.com/valoreficaz/libro-herramientas-redes-electricas}},
-  note         = {Versión 0.1.1}
+  note         = {Versión 0.2.0}
 }
 ```
 

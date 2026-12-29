@@ -4,7 +4,7 @@ Repite con 300 semillas la construcción de ej_muestreo.py y mide el error real 
 recorte y su incremento con las semanas pares. Capítulo «Diseño de casos de simulación».
 
 Uso, desde la raíz del repositorio:
-    python estudios/ej_muestreo_rep.py
+    python3 estudios/ej_muestreo_rep.py
 
 Solo imprime; no guarda figuras.
 """

@@ -6,7 +6,7 @@ una capa mas de abstraccion que en algunas situaciones impide ajustar
 parametros finos del solver.
 
 Uso:
-    python parte2_optimizacion/07_cvxpy_mosek.py
+    python3 parte2_optimizacion/07_cvxpy_mosek.py
 """
 
 from __future__ import annotations

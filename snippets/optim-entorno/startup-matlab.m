@@ -1,4 +1,4 @@
-% Herramientas para redes eléctricas, código del libro: Fichero startup.m en la carpeta userpath
+% Herramientas para redes eléctricas, código del libro: Archivo startup.m en la carpeta userpath
 % MATLAB lo ejecuta al arrancar. Añade las toolboxes de terceros sin
 % tocar el path de la instalación.
 terceros = fullfile(userpath, 'toolboxes');

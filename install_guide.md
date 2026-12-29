@@ -28,8 +28,12 @@ minutos en una conexión doméstica.
 
 Para usuarios que prefieran pip directo, `requirements.txt` contiene las
 mismas dependencias salvo Ipopt, que se instala aparte. En este caso conviene crear
-primero un entorno virtual con `python -m venv .venv` y activarlo
-antes de instalar.
+primero un entorno virtual con `python3 -m venv .venv`, activarlo e
+instalar dentro de él con `python3 -m pip install -r requirements.txt`.
+
+Las órdenes de esta guía usan `python3`, el nombre del intérprete en
+Linux y macOS. En Windows se escribe `python` con el entorno activado, y
+sin conda el entorno virtual se crea con `py -m venv .venv`.
 
 ## 2. MATLAB, YALMIP y MATPOWER, opcionales
 
@@ -61,7 +65,7 @@ no comerciales. El procedimiento de obtención es:
 
 La integración con YALMIP es automática; basta con que el ejecutable
 `gurobi.exe` esté en el PATH del sistema. La integración con Python se
-hace con `pip install gurobipy` dentro del entorno conda, que comparte
+hace con `python3 -m pip install gurobipy` dentro del entorno conda, que comparte
 la licencia del sistema. La integración con Pyomo no requiere ningún
 paso adicional.
 
@@ -81,7 +85,7 @@ más simple que el de Gurobi:
    `mosek.lic`.
 3. Colocar el archivo en `%USERPROFILE%\mosek\mosek.lic` en Windows o
    en `~/mosek/mosek.lic` en Linux.
-4. Instalar el paquete Python con `pip install mosek` dentro del
+4. Instalar el paquete Python con `python3 -m pip install Mosek` dentro del
    entorno conda.
 
 Mosek se integra con YALMIP, CVXPY y Pyomo sin configuración adicional
@@ -114,7 +118,7 @@ sourceforge.net/projects/electricdss/.
 Una vez instalado todo, desde la raíz del repositorio se ejecuta:
 
 ```bash
-python verify_install.py
+python3 verify_install.py
 ```
 
 Este script comprueba que cada librería está disponible y que las

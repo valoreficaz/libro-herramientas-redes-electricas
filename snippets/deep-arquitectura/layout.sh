@@ -8,7 +8,7 @@ mi_proyecto/
     baselines/  Control predictivo de referencia y controladores heurísticos
     eval/       Evaluación con el flujo de cargas completo
     utils/      Métricas, registro, semillas
-  configs/      Ficheros YAML de redes, entornos y agentes
+  configs/      Archivos YAML de redes, entornos y agentes
   scripts/      Puntos de entrada: entrenar, evaluar, comparar
   tests/        Pruebas unitarias
   data/         raw/ para datos descargados, processed/ para los derivados
