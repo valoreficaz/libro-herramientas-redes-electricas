@@ -2,6 +2,7 @@
 # Datos pesados y resultados regenerables
 data/raw/*
 data/processed/*
+results/
 experiments/*/checkpoints/
 experiments/*/runs/
 *.pt

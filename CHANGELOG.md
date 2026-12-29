@@ -23,12 +23,21 @@ ejemplos.
 Cambios sobre la rama `main` que aún no se han etiquetado como
 release pública.
 
+### Añadido
+
+- `snippets/deep-git/git-remoto.sh`: remoto por HTTPS o SSH, creación de
+  claves y cambio de protocolo.
+
 ### Cambiado
 
 - Tres archivos de `snippets/` cambian de nombre:
   `deep-librerias/perdidas-linea.py`, `deep-python/bateria-energia.py` y
   `deep-librerias/numpy-tensiones.py`. Este último se llamaba `numpy.py`
   y ocultaba la librería NumPy a los scripts de su carpeta.
+- `snippets/deep-git/`: `git-flow.sh` añade `git status` y el
+  `.gitignore` antes del primer commit, `git-branch.sh` usa `git switch`
+  y muestra el rebase, `git-tag.sh` distingue el envío de commits y de
+  etiquetas, y `gitignore.sh` excluye `results/`.
 
 ## [0.2.0] - 2026-12-29
 
