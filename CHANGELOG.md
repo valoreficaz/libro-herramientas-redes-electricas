@@ -23,6 +23,13 @@ ejemplos.
 Cambios sobre la rama `main` que aún no se han etiquetado como
 release pública.
 
+### Cambiado
+
+- Tres archivos de `snippets/` cambian de nombre:
+  `deep-librerias/perdidas-linea.py`, `deep-python/bateria-energia.py` y
+  `deep-librerias/numpy-tensiones.py`. Este último se llamaba `numpy.py`
+  y ocultaba la librería NumPy a los scripts de su carpeta.
+
 ## [0.2.0] - 2026-12-29
 
 ### Cambiado
