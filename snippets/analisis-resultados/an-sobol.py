@@ -2,7 +2,7 @@
 import numpy as np
 from SALib.sample import sobol as muestreo
 from SALib.analyze import sobol
-# lcoe() es la función del código anterior
+# lcoe() es la función de an-ic.py, que se copia aquí
 
 problema = {"num_vars": 3,
             "names": ["produccion", "inversion", "tasa"],

@@ -1,4 +1,4 @@
-# Herramientas para redes eléctricas, código del libro: Espacios del entorno 5-bus (extracto)
+# Herramientas para redes eléctricas, código del libro: Espacios del entorno de cinco nudos (extracto)
 class FiveBusCurtailmentEnv(gym.Env):
     def __init__(self, seed=None, stochastic=True, horizon_steps=24):
         # ...

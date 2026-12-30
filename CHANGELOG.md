@@ -34,10 +34,30 @@ release pública.
   `deep-librerias/perdidas-linea.py`, `deep-python/bateria-energia.py` y
   `deep-librerias/numpy-tensiones.py`. Este último se llamaba `numpy.py`
   y ocultaba la librería NumPy a los scripts de su carpeta.
+- `snippets/optim-herramientas/`: `opendss-com.m`, `opendssdirect-5bus.py`,
+  `matpower-5bus.m` y `pandapower-build-5bus.py` resuelven la red de cinco
+  nudos completa desde la raíz del repositorio.
+- `snippets/deep-librerias/`: `pandas-profile.py` lee `data/profiles_24h.csv`,
+  `perdidas-linea.py` incluye sus datos, y `numpy-tensiones.py` y
+  `matplotlib-bus.py` usan las tensiones de la red de cinco nudos.
+- `cvxpylayer.py` y `yaml-safeppo.yaml` se ajustan al agente del libro: tres
+  acciones, sin multiplicador de Lagrange y con el número de pasos.
+- `profiles-load.py`, `bess-dataclass-canonico.py`, `an-sobol.py` y
+  `gymanm.py` declaran lo que les faltaba para ejecutarse o lo indican.
 - `snippets/deep-git/`: `git-flow.sh` añade `git status` y el
   `.gitignore` antes del primer commit, `git-branch.sh` usa `git switch`
   y muestra el rebase, `git-tag.sh` distingue el envío de commits y de
   etiquetas, y `gitignore.sh` excluye `results/`.
+
+### Corregido
+
+- Comentarios de `data/network_5bus.m`, `data/network_5bus.dss` y
+  `parte1_simulacion/04_comparativa.py` sobre el modelo de cada herramienta.
+
+### Eliminado
+
+- `snippets/optim-herramientas/matpower-pf.m`, que resolvía una red ajena
+  al capítulo.
 
 ## [0.2.0] - 2026-12-29
 

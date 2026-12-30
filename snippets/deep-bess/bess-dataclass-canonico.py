@@ -1,4 +1,7 @@
 # Herramientas para redes eléctricas, código del libro: Definición de la batería de la red de cinco nudos
+from dataclasses import dataclass
+from typing import List
+
 @dataclass(frozen=True)
 class BESS:
     name: str

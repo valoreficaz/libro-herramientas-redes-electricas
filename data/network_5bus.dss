@@ -1,4 +1,4 @@
-! Red de prueba de cinco nudos del libro Stacking, formato OpenDSS.
+! Red de prueba de cinco nudos del libro, formato OpenDSS.
 ! Esta es la traduccion fiel del modelo Python en network_5bus.py.
 ! Las unidades siguen las convenciones OpenDSS: tensiones en kV linea-linea,
 ! potencias en kW y kVAR, longitudes en km.
@@ -52,7 +52,7 @@ New PVSystem.PV_Bus3  Phases=3 Bus1=Bus3  kV=0.4  Pmpp=120  irradiance=0.9
 ~ kVA=120  PF=1.0  %cutin=0.1  %cutout=0.1
 
 ! ----------------------------------------------------------------------
-! BESS como Storage element en modo idle (estatico para parte I)
+! BESS como Storage element en reposo durante el flujo de cargas
 ! ----------------------------------------------------------------------
 New Storage.B_Bus4  Phases=3 Bus1=Bus4  kV=0.4  kWrated=30  kWhrated=50
 ~ %stored=50  %reserve=10  dispmode=external  state=idling

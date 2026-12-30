@@ -10,6 +10,7 @@ libro-herramientas-redes-electricas/
 |-- parte2_optimizacion/         Flujo optimo con varias capas y solvers
 |-- estudios/                    Muestreo, cobertura y varios objetivos
 |-- parte3_safedrl/              Entorno Gymnasium y agentes PPO
+|-- snippets/                    Codigos numerados del libro
 |-- environment.yml              Entorno conda completo
 |-- requirements.txt             Equivalente pip
 |-- verify_install.py            Comprobacion del entorno

@@ -1,4 +1,5 @@
 # Herramientas para redes eléctricas, código del libro: Uso elemental de Gym-ANM
+# Se instala con: python3 -m pip install gym-anm
 import gym_anm                    # registra los entornos de Gym-ANM
 import gymnasium as gym
 

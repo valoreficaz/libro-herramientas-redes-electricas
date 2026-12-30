@@ -1,8 +1,11 @@
-# Herramientas para redes eléctricas, código del libro: Resolución del caso 5-bus en OpenDSS desde Python
+# Herramientas para redes eléctricas, código del libro: Red de cinco nudos en OpenDSS desde Python
+from pathlib import Path
 import opendssdirect as dss
-dss.Text.Command(f'compile "{DSS_FILE.as_posix()}"')
+
+archivo = Path('data/network_5bus.dss').resolve()
+dss.Text.Command(f'Redirect "{archivo.as_posix()}"')    # crea la red y la resuelve
 assert dss.Solution.Converged()
-for bus_name in dss.Circuit.AllBusNames():
-    dss.Circuit.SetActiveBus(bus_name)
-    mags = dss.Bus.puVmagAngle()[0::2]
-    v_avg = sum(mags) / len(mags)
+for nudo in dss.Circuit.AllBusNames():
+    dss.Circuit.SetActiveBus(nudo)
+    modulos = dss.Bus.puVmagAngle()[0::2]                # una tensión por fase
+    print(nudo, round(sum(modulos) / len(modulos), 4))

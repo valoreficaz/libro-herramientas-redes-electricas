@@ -2,8 +2,8 @@
 import cvxpy as cp
 from cvxpylayers.torch import CvxpyLayer
 
-n = 8                            # dimension de la accion
-A       = cp.Parameter((10, n))  # restricciones de tension y termicas
+n = 3                            # accion: bateria y dos recortes
+A       = cp.Parameter((10, n))  # tension maxima y minima de 5 nudos
 b       = cp.Parameter(10)
 a_tilde = cp.Parameter(n)        # accion candidata
 a       = cp.Variable(n)         # accion proyectada

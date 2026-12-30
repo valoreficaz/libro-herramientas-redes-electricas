@@ -3,9 +3,9 @@
 Lee los CSV producidos por los scripts 01, 02 y 03 de esta carpeta y
 construye una tabla unica que pone lado a lado las tensiones por nudo
 calculadas con pandapower, OpenDSS y MATPOWER. Permite cuantificar la
-diferencia que introduce cada modelo (trifasico balanceado de pandapower,
-trifasico desbalanceado por defecto de OpenDSS, monofasico equivalente
-de MATPOWER) sobre la misma topologia.
+diferencia que introduce cada modelo (equivalente monofasico en pandapower
+y MATPOWER, las tres fases en OpenDSS) sobre la misma red, que es
+equilibrada.
 
 Uso:
     python3 parte1_simulacion/04_comparativa.py

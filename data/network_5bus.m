@@ -1,11 +1,11 @@
 function mpc = network_5bus
-%NETWORK_5BUS Red de prueba de 5 nudos del libro Stacking en formato MATPOWER.
+%NETWORK_5BUS Red de prueba de cinco nudos del libro en formato MATPOWER.
 %
 %   Traduccion fiel del modelo Python en network_5bus.py.
 %   La red se trata como equivalente monofasico balanceado para que MATPOWER
-%   pueda resolverla. Esto introduce un error pequeno frente a OpenDSS y
-%   pandapower trifasicos en una red tan corta, pero permite el contraste
-%   pedagogico que persigue la parte II del libro.
+%   pueda resolverla. La red es equilibrada, de modo que las tensiones
+%   coinciden con las de pandapower y OpenDSS. El transformador no lleva
+%   rama de vacio: faltan sus perdidas en el hierro, unos 0,6 kW.
 
 %% MATPOWER Case Format : Version 2
 mpc.version = '2';
